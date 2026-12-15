@@ -322,51 +322,58 @@ const CASES = {
         id: "r3",
         label: "Round 3 · Order Mgmt & Financials",
         metrics: [
-          { k: "Mục tiêu", v: "≥ $2.5M Revenue · CSAT > 85% · Net ≥ 12%" },
-          { k: "Mô hình chọn", v: "Hybrid Amazon FBA + 3PL US / Shopee SG" },
-          { k: "Account Health", v: "ODR < 1% · LSR < 4% · VTR ≥ 95%" },
-          { k: "Chung cuộc", v: "Á QUÂN (First Runner-Up)" }
+          { k: "Kết quả tài chính", v: "Net Margin 12.67% (> 12%) · H2 NMV $169K → $370K (+56%)" },
+          { k: "Lộ trình 180 ngày", v: "Shopee SG (3PL) → TikTok US (3PL) → Amazon US (FBA)" },
+          { k: "Core Ops KPIs", v: "OTIF ≥ 95% · Order Accuracy ≥ 99% · Refund ≤ 24h" },
+          { k: "Chung cuộc", v: "Á QUÂN (First Runner-Up — Team UEcomL)" }
         ],
         steps: [
           {
             badge: "01 · BÀI TOÁN (ROUND 3)",
-            heading: "Mở rộng Brand Avelin sang Mỹ & Singapore với dòng tiền âm -45 đến -60 ngày",
+            heading: "Mở rộng Brand Avelin sang Singapore & Mỹ với CCC âm -45 đến -60 ngày",
             points: [
-              "Vốn lưu động $70K–$100K, trần burn rate $8K–$12K/tháng; đối mặt 3 thách thức bất ngờ: TikTok Shop US siết refund <strong>≤ 24h</strong> (phạt 2,2%), dòng tiền âm 120 ngày dù sales +30%, và đối thủ SG giao 1,8–2,2 ngày."
+              "Brand thời trang D2C <strong>Avelin</strong> (T-shirt Basic, Hoodie Fleece, Jogger Pants) đặt mục tiêu mở rộng sang SG &amp; US (<strong>≥ $2.5M Revenue</strong>, <strong>CSAT &gt; 85%</strong>, <strong>Net Margin ≥ 12%</strong>) trong khi trần burn rate chỉ <code>$8K–$12K/tháng</code> và thiếu OMS/ERP.",
+              "Tình huống nâng cao: dự báo dòng tiền âm <strong>120 ngày</strong> khi rating Shopee SG đạt 4.4 (&lt; benchmark 4.7) và cạnh tranh trực tiếp với đối thủ Brand Y (lead time 1,8–2,2 ngày, SLA 96%, rating 4.7)."
             ]
           },
           {
             badge: "02 · PHÂN TÍCH (ROUND 3)",
-            heading: "So sánh định lượng Direct vs 3PL vs FBA & Unit Economics",
+            heading: "Phân rã CCC = DIO + DSO − DPO & So sánh định lượng theo từng thị trường",
             points: [
-              "<strong>Direct VN→US:</strong> $8.9–13.5, 9–16 ngày, hoàn 15–22%. <strong>3PL US:</strong> $3.8–6.2, 2–5 ngày, hoàn 5–12%. <strong>Amazon FBA:</strong> $4.6–7.9, 1–3 ngày Prime, hoàn 4–10%.",
-              "Phân rã từ AOV ($24–$42) → COGS → Fulfillment → Phí sàn → Ads (ROAS ≥ 3.5x) → Hoàn trả để tính chính xác <strong>Break-Even Point (BEP)</strong>."
+              "Loại bỏ hoàn toàn Direct shipping sang Mỹ (<em>&ldquo;cheap to start but expensive to fail&rdquo;</em>) vì lead time 30–40 ngày làm kẹt vốn (DIO) và khách yêu cầu hoàn tiền trước khi payout.",
+              "<strong>Shopee SG:</strong> Chọn <strong>Local 3PL</strong> ($2.5–4.8, 1–2 ngày, SLA 95%+, return 12.4–15.6%) thay cho Direct VN→SG ($7–11, 5–7 ngày, &gt;22%). <strong>TikTok US:</strong> dùng 3PL US (SLA dispatch ≤24–48h). <strong>Amazon US:</strong> chọn <strong>FBA</strong> ($4.6–7.9, 1–3 ngày Prime) thay cho FBM ($3–6)."
             ]
           },
           {
             badge: "03 · THỰC HIỆN (ROUND 3)",
-            heading: "E2E Operating Model Blueprint, RACI, KPIs & CS 5 Bước",
+            heading: "Lộ trình 180 Ngày, E2E Operating Model, RACI, BPMN & Bonus Scenarios",
             points: [
-              "Xây dựng E2E Order → QC → Pick/Pack → Fulfill → Reverse Logistics (trả 7 ngày, hoàn tiền ≤ 5 ngày làm việc) kèm <strong>RACI Matrix</strong>.",
-              "Áp dụng quy trình CS 5 bước (Triage → Ack &lt;2h → Giải pháp &lt;12h → Follow-up → Log VOC) đáp ứng SLA refund ≤ 24h của TikTok Shop US."
+              "Triển khai <strong>180-Day House of Strategy</strong> (3 pha 60 ngày: Shopee SG test → TikTok Shop US validate → Amazon US scale), gắn với <strong>5 Control Points</strong>, <strong>RACI Matrix</strong> (In-house / 3PL / Marketplace), sơ đồ <strong>BPMN</strong> và <strong>Risk Matrix</strong> 5 nhóm rủi ro.",
+              "Xử lý <strong>Bonus Scenario 02</strong> (chấp nhận giảm tốc ngắn hạn, siết batch nhập hàng &amp; dọn SKU return cao để bảo toàn Cashflow) và <strong>Scenario 03</strong> (định vị thông điệp <em>&ldquo;giao đúng ngày&rdquo;</em>, Try-on content &amp; Giao Hỏa Tốc cho combo bán chạy đấu Brand Y)."
             ]
           },
           {
             badge: "04 · KẾT QUẢ CHUNG CUỘC",
-            heading: "Giải Á Quân Toàn Quốc — Nền tảng cho Supply Chain & Ops",
+            heading: "Net Margin 12.67% · H2 NMV tăng +56% · Giải Á Quân Toàn Quốc",
             points: [
-              "Đạt giải <strong>Á quân (First Runner-Up)</strong> với Proposal 20–30 trang + Workbook Financial Model + BPMN/DFD Flowchart."
+              "Mô hình Cash Flow MoM &amp; BEP (theo NMV và theo Order) cho thấy PnL không tháng nào vượt ngưỡng burn rate, <strong>Net Margin = 12.67% (&gt; 12%)</strong> và H2 NMV tăng <code>+56%</code> ($169K T7/2026 → $370K T12/2026).",
+              "Giành giải <strong>Á quân (First Runner-Up)</strong> cùng Team UEcomL (01/2026)."
             ]
           }
         ],
         slides: [
-          { src: "assets/slides/ec_r3_01.jpg", cap: "Slide 1 (Vòng 3): Business Case 3 — Order Management & Financial Management" },
-          { src: "assets/slides/ec_r3_04.jpg", cap: "Slide 13 (Vòng 3): Trần chi phí Fulfillment, Lead Time & Tỷ lệ hoàn 3 mô hình" },
-          { src: "assets/slides/ec_r3_05.jpg", cap: "Slide 15 (Vòng 3): Benchmark định lượng Direct VN→US vs 3PL US vs Amazon FBA" },
-          { src: "assets/slides/ec_r3_06.jpg", cap: "Slide 17 (Vòng 3): Operating Model Blueprint E2E, SLA & RACI Matrix" },
-          { src: "assets/slides/ec_r3_07.jpg", cap: "Slide 19 (Vòng 3): Profit, Unit Economics & Breakeven (BEP) Analysis" },
-          { src: "assets/slides/ec_r3_08.jpg", cap: "Slide 22 (Vòng 3): Regulatory Scenario — Ứng phó TikTok Shop US Refund ≤ 24h" },
-          { src: "assets/ecomedge_sop.png", cap: "Deliverable SOP: Quy trình Kho, QC, Fulfillment & CRM 5 Bước" }
+          { src: "assets/slides/ec_r3_01.jpg", cap: "Slide 1 (Bài làm Vòng 3): Business Case 03 — Team UEcomL (01/2026)" },
+          { src: "assets/slides/ec_r3_02.jpg", cap: "Slide 3 (Bài làm Vòng 3): SCQ Requirement Summary — Brand Avelin (SG & US)" },
+          { src: "assets/slides/ec_r3_03.jpg", cap: "Slide 10 (Bài làm Vòng 3): Root Cause CCC âm -45 đến -60 ngày (CCC = DIO + DSO - DPO)" },
+          { src: "assets/slides/ec_r3_04.jpg", cap: "Slide 11 (Bài làm Vòng 3): Shopee SG — Định lượng & Định tính Direct VN→SG vs Local 3PL" },
+          { src: "assets/slides/ec_r3_05.jpg", cap: "Slide 13 (Bài làm Vòng 3): Amazon US — So sánh FBM vs Amazon FBA (Prime 1–3 ngày)" },
+          { src: "assets/slides/ec_r3_06.jpg", cap: "Slide 15 (Bài làm Vòng 3): House of Strategy — Lộ trình 180 ngày (3 pha 60 ngày)" },
+          { src: "assets/slides/ec_r3_07.jpg", cap: "Slide 23 (Bài làm Vòng 3): E2E Operating Model Blueprint, 5 Control Points & RACI Matrix" },
+          { src: "assets/slides/ec_r3_08.jpg", cap: "Slide 24 (Bài làm Vòng 3): Sơ đồ quy trình BPMN từ Operating Model & RACI" },
+          { src: "assets/slides/ec_r3_09.jpg", cap: "Slide 27 (Bài làm Vòng 3): Financial KPI — Cash Flow MoM, BEP NMV/Order & Net Margin 12.67%" },
+          { src: "assets/slides/ec_r3_10.jpg", cap: "Slide 28 (Bài làm Vòng 3): Risk Management Matrix — 5 nhóm rủi ro xuyên biên giới" },
+          { src: "assets/slides/ec_r3_11.jpg", cap: "Slide 30 (Bài làm Vòng 3): Bonus Scenario 02 — Decision Forcing Event & Giảm tốc bảo toàn vốn" },
+          { src: "assets/slides/ec_r3_12.jpg", cap: "Slide 31 (Bài làm Vòng 3): Bonus Scenario 03 — Competitive Benchmark vs Brand Y" }
         ]
       }
     ]

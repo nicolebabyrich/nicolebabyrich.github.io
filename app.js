@@ -174,6 +174,7 @@ const CASE_STUDIES = {
       </div>
     `,
     artifacts: [
+      { src: "assets/cert_dazone.png", cap: "Giấy Chứng nhận Á quân (First Runner-Up) DAZONE 2026 — Trường ĐH Ngoại thương (FTU)." },
       { src: "assets/campaign_quality_vs_cost.png", cap: "ZaloPay: 4 Campaign Archetypes (Organic Multiplier 7623/9448 vs. Subsidy Trap 9037/10249)." },
       { src: "assets/ecosystem_behavioral_flow.png", cap: "ZaloPay: Ma trận dịch chuyển hành vi trong hệ sinh thái (97.1% sticky Obligation, 30.2% Goods → Daily)." },
       { src: "assets/qini_cash.png", cap: "Home Credit: Qini Curve bài toán Cash Loan — S-Learner CatBoost (Qini 0.0967) dẫn đầu." },
@@ -316,9 +317,9 @@ const EXTRA_MODALS = {
         <li><strong>Hội nghị Cộng đồng Học thuật SAP Việt Nam 2026 (SAP University Alliances × UEH):</strong> Thực hành <em>Business Builders</em>, <em>SAP Analytics Cloud</em> và <em>SAP Learning Hub</em>.</li>
       </ul>
       <div class="artifact-grid" style="margin-top:16px;">
-        <div class="artifact-card" onclick="openLightbox('assets/cert_dazone.png','Giấy chứng nhận Á quân DAZONE 2026 — FTU')">
-          <img src="assets/cert_dazone.png" alt="DAZONE 2026 Certificate"/>
-          <div class="artifact-caption">Certificate — First Runner-Up DAZONE 2026 (FTU)</div>
+        <div class="artifact-card" onclick="openLightbox('assets/cert_sap_2026.png','Chứng nhận tham dự Hội nghị Cộng đồng Học thuật SAP Việt Nam 2026 (SAP University Alliances × UEH)')">
+          <img src="assets/cert_sap_2026.png" alt="SAP Vietnam 2026 Certificate"/>
+          <div class="artifact-caption">Chứng nhận tham dự Hội nghị Cộng đồng Học thuật SAP Việt Nam 2026 (SAP University Alliances × UEH)</div>
         </div>
       </div>
     `

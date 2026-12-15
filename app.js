@@ -588,6 +588,71 @@ const CASES = {
         ]
       }
     ]
+  },
+
+  vh0: {
+    backTo: "projects",
+    tag: "AI SOLUTIONS IN BUSINESS · TÂY NGUYÊN FOOD (TEAM 04) · TECH-04 QA/QC & DEPLOYMENT",
+    title: "VH0 AI OPERATIONS AUTOMATION — N8N MULTI-AGENT & HITL GOVERNANCE",
+    github: "https://github.com/nicolebabyrich/vh0-ai-ops-n8n-automation",
+    rounds: [
+      {
+        id: "main",
+        label: "8 n8n Workflows · 243 Nodes · HITL Trust Gates",
+        metrics: [
+          { k: "Vai trò cá nhân", v: "TECH-04 — QA/QC & Deployment (1.0)" },
+          { k: "Quy mô hệ thống", v: "8 Workflows · 243 Nodes · 84 Sheets Nodes" },
+          { k: "AI Governance", v: "4 Policies (POL-VH0-001..004) · HITL L0–L3" },
+          { k: "Kiểm thử tự động", v: "43/43 JS Nodes PASS · 7 E2E Scenarios" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN",
+            heading: "Số hóa vận hành Kho – Mua hàng – Giao nhận cho doanh nghiệp thực phẩm",
+            points: [
+              "Doanh nghiệp TMĐT/thực phẩm (Tây Nguyên Food / SAMPLE_CO) quản lý đơn bán (<code>SO</code>), tồn kho (<code>ITEM</code>), mua hàng (<code>PO</code>), nhận hàng (<code>GRN</code>), kiểm hàng (<code>INSP</code>) và giao vận (<code>SHIP</code>) rời rạc trên nhiều file.",
+              "Dễ trễ cảnh báo thiếu hàng (<strong>PP1</strong>), sai lệch đối chiếu 3 chiều SO–PO–GRN (<strong>PP2</strong>), chậm đề xuất mua bổ sung (<strong>PP3</strong>) và rủi ro nếu để AI tự ý đặt hàng hay sửa chứng từ."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH",
+            heading: "Kiến trúc Orchestrator + 5 Digital Employees & Trust Gate HITL",
+            points: [
+              "Chuẩn hóa quy trình <strong>AS-IS → TO-BE</strong> và kiến trúc <strong>C1–C4</strong> gồm 1 Orchestrator (<code>ORC-OP</code>) điều phối 5 nhân viên số (<code>DE-OP-01..05</code>) qua chuẩn Task/Result Envelope 12 trường.",
+              "Thiết kế 4 chính sách kiểm soát <strong>POL-VH0-001..004</strong>: AI chỉ tạo draft &amp; approval request (<code>Draft-only</code>), bắt buộc <strong>Human Gate (P4/P6)</strong> khi đặt mua/xử lý lệch chứng từ, trả <code>not_found</code> khi thiếu dữ liệu và ghi <code>sheet_Audit</code> append-only."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN",
+            heading: "Triển khai 8 n8n Workflows (243 Nodes) & Bộ Test Plan Toàn diện",
+            points: [
+              "8 workflow module hóa: Điều phối trung tâm (<code>WF-01</code>), Tiếp nhận đơn (<code>WF-02</code>), Đối chiếu chứng từ (<code>WF-03</code>), Đề xuất mua hàng (<code>WF-04</code>), Theo dõi giao hàng (<code>WF-05</code>), Quản lý NCC (<code>WF-06</code>), Resume sau HITL (<code>WF-07</code>) &amp; Dashboard (<code>WF-08</code>) nối 15 sheet ERP nhẹ.",
+              "Đóng vai <strong>TECH-04 (QA/QC &amp; Deployment)</strong>: xây dựng Test Plan, bộ kịch bản <strong>Happy Path, Exception, Human Gate, AI Boundary, Audit, PII, Regression &amp; Reset</strong>, Acceptance Checklist và HTML Demo."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ",
+            heading: "Kiểm chứng kỹ thuật 100% PASS & Đóng gói GitHub Clean",
+            points: [
+              "Chạy lại script kiểm tra toàn bộ cấu trúc: <strong>8/8 workflows</strong> (243 nodes, 0 dangling edges), <strong>43/43 JavaScript Code nodes</strong> vượt qua <code>node --check</code> (0 lỗi cú pháp), <strong>23 sheets</strong> chuẩn hóa DEMO DATA không chứa PII thật.",
+              "Cung cấp 2 bản interactive HTML Demo &amp; Dashboard Viewer chạy trực tiếp phục vụ kiểm thử và bàn giao."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/vh0_01.jpg", cap: "Slide 01 — Ứng dụng AI trong Vận hành Cung ứng tại Tây Nguyên Food (Nhóm 04)" },
+          { src: "assets/slides/vh0_02.jpg", cap: "Slide 09 — Bảng phân tích Pain Points (PP1–PP3) & Tác động nghiệp vụ" },
+          { src: "assets/slides/vh0_03.jpg", cap: "Slide 10 — Ma trận Impact – Feasibility chọn bài toán tự động hóa" },
+          { src: "assets/slides/vh0_04.jpg", cap: "Slide 11 — Cơ chế Ngoại lệ, Trust Gate HITL & Ranh giới AI bị cấm" },
+          { src: "assets/slides/vh0_05.jpg", cap: "Slide 12 — Phân cấp Tự hành (Autonomy Level) & Người phê duyệt HITL" },
+          { src: "assets/slides/vh0_06.jpg", cap: "Slide 14 — Mô hình quy trình hiện trạng AS-IS" },
+          { src: "assets/slides/vh0_07.jpg", cap: "Slide 15 — Mô hình quy trình mục tiêu TO-BE tích hợp AI/n8n" },
+          { src: "assets/slides/vh0_08.jpg", cap: "Slide 16 — Kiến trúc C1 (System Context Diagram)" },
+          { src: "assets/slides/vh0_09.jpg", cap: "Slide 17 — Kiến trúc C2 (Container Diagram: n8n + Google Sheets + HITL)" },
+          { src: "assets/slides/vh0_10.jpg", cap: "Slide 20 — Đánh giá Lợi ích AS-IS vs TO-BE & Chỉ số đo lường" }
+        ]
+      }
+    ]
   }
 };
 

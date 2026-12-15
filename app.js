@@ -447,11 +447,11 @@ const CASES = {
     rounds: [
       {
         id: "r1",
-        label: "Round 1 · Power BI Dashboard, Diagnostics & ML/DL Pipeline",
+        label: "Round 1 · 8-Page Power BI Dashboard, Diagnostics & ML/DL Pipeline",
         metrics: [
-          { k: "Dashboard Power BI", v: "8 Trang (Brand, Product, Marketing, Supply Chain...)" },
-          { k: "Dữ liệu & Quy mô", v: "7 bảng · 91M Sessions · 0.71% CR" },
-          { k: "Phát hiện lỗi", v: "Sai công thức fill_rate & Wrong Size top return" },
+          { k: "Doanh thu & Đơn hàng", v: "16,944M₫ · 646,945 Orders · CAGR 4.76%" },
+          { k: "Dashboard Power BI", v: "8 Trang HD (Brand, Product, Marketing, Supply Chain...)" },
+          { k: "Phát hiện lỗi & Return", v: "Sai công thức fill_rate · Return Rate 6.54% (39.9K)" },
           { k: "Nghịch lý tồn kho", v: "Stockout 67.22% || Overstock 80%" }
         ],
         steps: [
@@ -459,15 +459,15 @@ const CASES = {
             badge: "01 · BÀI TOÁN",
             heading: "Phân tích Revenue–Marketing–Inventory & Dự báo doanh thu đa mô hình",
             points: [
-              "Tổng hợp dữ liệu 7 bảng (<code>sales</code>, <code>orders</code>, <code>payments</code>, <code>shipments</code>, <code>returns</code>, <code>web_traffic</code>...) và dựng bộ <strong>Power BI Dashboard 8 trang</strong> (<em>Brand Health, Product, Customer, Geographic, Quality &amp; Returns, Marketing, Seasonal, Supply Chain</em>).",
-              "Chẩn đoán nghịch lý <strong>91M Sessions</strong> nhưng <strong>Conversion Rate chỉ 0.71%</strong> và tìm động lực dự báo doanh thu."
+              "Tổng hợp dữ liệu 7 bảng (<code>sales</code>, <code>orders</code>, <code>payments</code>, <code>shipments</code>, <code>returns</code>, <code>web_traffic</code>...) và dựng bộ <strong>Power BI Dashboard 8 trang</strong> (<em>Brand Health, Product, Customer, Geographic, Marketing, Seasonal, Quality &amp; Returns, Supply Chain</em>).",
+              "Chẩn đoán tổng thể <strong>16,944.07M₫ doanh thu / 646,945 đơn hàng / 90,246 Active Customers</strong> cùng nghịch lý <strong>Conversion Rate chỉ 0.71%</strong>."
             ]
           },
           {
             badge: "02 · PHÂN TÍCH",
             heading: "Audit Power BI & Python: Nghịch lý Traffic, Chiết khấu & Tồn kho",
             points: [
-              "Từ Power BI &amp; Correlation Heatmap: <strong>Total Sessions và CR biến động ngược chiều</strong>; chiết khấu (<code>discount</code>) hầu như không tương quan với lợi nhuận; <code>wrong size</code> là nguyên nhân hoàn hàng lớn nhất trên Treemap.",
+              "Từ Power BI &amp; Correlation Heatmap: <strong>Total Sessions và CR biến động ngược chiều</strong>; chiết khấu (<code>discount</code>) hầu như không tương quan với lợi nhuận; <code>wrong size</code> là nguyên nhân lớn nhất trong <strong>39,939 đơn hoàn (Return Rate 6.54%)</strong>.",
               "Phát hiện biến <code>fill_rate</code> trong dataset gốc bị tính sai bản chất và nghịch lý tồn kho: <strong>Stockout Rate 67,22%</strong> song song <strong>Overstock Rate 80%</strong>."
             ]
           },
@@ -480,21 +480,24 @@ const CASES = {
           },
           {
             badge: "04 · KẾT QUẢ",
-            heading: "Bộ Power BI 8 trang + Pipeline ML/DL tái lập kèm SHAP",
+            heading: "Bộ Power BI 8 trang HD + Pipeline ML/DL tái lập kèm SHAP",
             points: [
-              "Hoàn thiện bộ báo cáo <strong>Dashboard.pbix</strong> (8 trang phân tích đa chiều) cùng pipeline 3 track, biểu đồ VIF/Residual/SHAP và file dự báo submission."
+              "Hoàn thiện trọn bộ báo cáo <strong>3411 Performance Dashboard</strong> (8 trang phân tích đa chiều) cùng pipeline 3 track, biểu đồ VIF/Residual/SHAP và file dự báo submission."
             ]
           }
         ],
         slides: [
-          { src: "assets/slides/dt_01_pbi_dashboard.png", cap: "Power BI Dashboard (Gridbreakers): Marketing Tab — 91M Sessions · 0.71% CR · 0.32% Best Bounce Rate & 8 trang phân tích" },
-          { src: "assets/slides/dt_02_pbi_sessions_cr.png", cap: "Power BI Chart: Total Sessions vs. Conversion Rate (2012–2022) — Phát hiện Traffic & CR đi ngược chiều" },
-          { src: "assets/slides/dt_03_pbi_channel_area.png", cap: "Power BI Chart: Tăng trưởng lưu lượng 6 kênh Acquisition theo thời gian (Organic Search dẫn đầu)" },
-          { src: "assets/slides/dt_04_pbi_returns_treemap.png", cap: "Power BI Treemap: Nguyên nhân hoàn trả (Wrong Size chiếm tỷ trọng áp đảo qua các năm)" },
-          { src: "assets/slides/dt_05_pbi_category_trend.png", cap: "Power BI Line Chart: Biến động theo tháng giữa 4 nhóm ngành (Casual, GenZ, Outdoor, Streetwear)" },
+          { src: "assets/slides/dt_pbi_01_brand.png", cap: "Power BI (1/8 — Brand Health): 16,944.07M₫ Revenue · 646,945 Orders · AOV 26,190.90₫ · CAGR 4.76%" },
+          { src: "assets/slides/dt_pbi_02_product.png", cap: "Power BI (2/8 — Product): 2,412 SKUs & Top 10 Products by Profit Margin (%)" },
+          { src: "assets/slides/dt_pbi_03_customer.png", cap: "Power BI (3/8 — Customer): Average Customer LTV 134,753.36₫ & Repeat Customer Segments" },
+          { src: "assets/slides/dt_pbi_04_geo.png", cap: "Power BI (4/8 — Geographic): 42 Cities Coverage · Highest Value Region East (44.4%)" },
+          { src: "assets/slides/dt_pbi_05_marketing.png", cap: "Power BI (5/8 — Marketing): Best Bounce Rate 0.32% · Avg Sessions 25,042 · CR 0.71%" },
+          { src: "assets/slides/dt_pbi_06_seasonal.png", cap: "Power BI (6/8 — Seasonal): Biến động Doanh thu, Đơn hàng & Tác động Khuyến mãi theo mùa" },
+          { src: "assets/slides/dt_pbi_07_returns.png", cap: "Power BI (7/8 — Quality & Returns): 39,939 Returns · Return Rate 6.54% · Wrong Size Driver" },
+          { src: "assets/slides/dt_pbi_08_supply_chain.png", cap: "Power BI (8/8 — Supply Chain): Stock Value, Fill Rate & Nghịch lý Stockout / Overstock" },
           { src: "assets/slides/dt_06_revenue_heatmap.png", cap: "Python EDA Heatmap: Doanh thu theo Tháng & Danh mục (Streetwear đạt đỉnh mùa vụ T3–T6)" },
           { src: "assets/slides/dt_07_revenue_vs_traffic.png", cap: "Python Dual-Axis: Xu hướng Doanh thu vs. Số phiên truy cập (Traffic tăng nhưng Doanh thu giảm sau 2018)" },
-          { src: "assets/slides/dt_08_revenue_vs_promo.png", cap: "Python EDA: Doanh thu vs. Số lượng khuyến mãi (Chứng minh chiết khấu không tương quan thuận với doanh thu)" },
+          { src: "assets/slides/dt_08_revenue_vs_promo.png", cap: "Python EDA: Doanh thu vs. Số lượng khuyến mãi (Chiết khấu không tương quan thuận với doanh thu)" },
           { src: "assets/datathon_pipeline.png", cap: "Pipeline tổng hợp ETL, Feature Engineering & 3 Track Modeling — Đội 3411" }
         ]
       }

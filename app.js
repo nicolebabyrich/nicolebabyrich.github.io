@@ -447,11 +447,11 @@ const CASES = {
     rounds: [
       {
         id: "r1",
-        label: "Round 1 · Diagnostics & ML/DL Pipeline",
+        label: "Round 1 · Power BI Dashboard, Diagnostics & ML/DL Pipeline",
         metrics: [
-          { k: "Vai trò", v: "Nhóm trưởng Đội 3411" },
-          { k: "Dữ liệu gộp", v: "7 bảng (Sales, Orders, Shipments, Returns...)" },
-          { k: "Phát hiện lỗi", v: "Sai công thức fill_rate gốc" },
+          { k: "Dashboard Power BI", v: "8 Trang (Brand, Product, Marketing, Supply Chain...)" },
+          { k: "Dữ liệu & Quy mô", v: "7 bảng · 91M Sessions · 0.71% CR" },
+          { k: "Phát hiện lỗi", v: "Sai công thức fill_rate & Wrong Size top return" },
           { k: "Nghịch lý tồn kho", v: "Stockout 67.22% || Overstock 80%" }
         ],
         steps: [
@@ -459,33 +459,42 @@ const CASES = {
             badge: "01 · BÀI TOÁN",
             heading: "Phân tích Revenue–Marketing–Inventory & Dự báo doanh thu đa mô hình",
             points: [
-              "Tổng hợp dữ liệu đa bảng từ đơn hàng, thanh toán, giao vận, hoàn trả và web traffic để tìm nút thắt tăng trưởng và dự báo doanh thu."
+              "Tổng hợp dữ liệu 7 bảng (<code>sales</code>, <code>orders</code>, <code>payments</code>, <code>shipments</code>, <code>returns</code>, <code>web_traffic</code>...) và dựng bộ <strong>Power BI Dashboard 8 trang</strong> (<em>Brand Health, Product, Customer, Geographic, Quality &amp; Returns, Marketing, Seasonal, Supply Chain</em>).",
+              "Chẩn đoán nghịch lý <strong>91M Sessions</strong> nhưng <strong>Conversion Rate chỉ 0.71%</strong> và tìm động lực dự báo doanh thu."
             ]
           },
           {
             badge: "02 · PHÂN TÍCH",
-            heading: "Audit chất lượng dữ liệu & Phát hiện nghịch lý tồn kho",
+            heading: "Audit Power BI & Python: Nghịch lý Traffic, Chiết khấu & Tồn kho",
             points: [
-              "Phát hiện biến <code>fill_rate</code> trong dataset gốc bị tính sai bản chất (chia theo số ngày còn hàng thay vì lượng đáp ứng / tổng nhu cầu).",
-              "Phát hiện nghịch lý tồn kho nghiêm trọng: <strong>Stockout Rate 67,22%</strong> diễn ra song song <strong>Overstock Rate 80%</strong>."
+              "Từ Power BI &amp; Correlation Heatmap: <strong>Total Sessions và CR biến động ngược chiều</strong>; chiết khấu (<code>discount</code>) hầu như không tương quan với lợi nhuận; <code>wrong size</code> là nguyên nhân hoàn hàng lớn nhất trên Treemap.",
+              "Phát hiện biến <code>fill_rate</code> trong dataset gốc bị tính sai bản chất và nghịch lý tồn kho: <strong>Stockout Rate 67,22%</strong> song song <strong>Overstock Rate 80%</strong>."
             ]
           },
           {
             badge: "03 · THỰC HIỆN",
             heading: "3 Track Modeling & Validation TimeSeriesSplit 5 Folds",
             points: [
-              "Triển khai song song: Track 1 (Correlation/VIF + Linear Regression), Track 2 (SARIMAX với ADF/KPSS & Grid-search AIC), Track 3 (XGBoost, Random Forest, LSTM, TFT + SHAP)."
+              "Triển khai song song: Track 1 (Correlation/VIF + Linear Regression), Track 2 (SARIMAX với ADF/KPSS &amp; Grid-search AIC), Track 3 (XGBoost, Random Forest, LSTM, TFT + SHAP)."
             ]
           },
           {
             badge: "04 · KẾT QUẢ",
-            heading: "Pipeline tái lập hoàn chỉnh kèm diễn giải SHAP",
+            heading: "Bộ Power BI 8 trang + Pipeline ML/DL tái lập kèm SHAP",
             points: [
-              "Xuất đầy đủ đánh giá chéo TimeSeriesSplit 5 folds, biểu đồ VIF/Residual/SHAP và file dự báo submission."
+              "Hoàn thiện bộ báo cáo <strong>Dashboard.pbix</strong> (8 trang phân tích đa chiều) cùng pipeline 3 track, biểu đồ VIF/Residual/SHAP và file dự báo submission."
             ]
           }
         ],
         slides: [
+          { src: "assets/slides/dt_01_pbi_dashboard.png", cap: "Power BI Dashboard (Gridbreakers): Marketing Tab — 91M Sessions · 0.71% CR · 0.32% Best Bounce Rate & 8 trang phân tích" },
+          { src: "assets/slides/dt_02_pbi_sessions_cr.png", cap: "Power BI Chart: Total Sessions vs. Conversion Rate (2012–2022) — Phát hiện Traffic & CR đi ngược chiều" },
+          { src: "assets/slides/dt_03_pbi_channel_area.png", cap: "Power BI Chart: Tăng trưởng lưu lượng 6 kênh Acquisition theo thời gian (Organic Search dẫn đầu)" },
+          { src: "assets/slides/dt_04_pbi_returns_treemap.png", cap: "Power BI Treemap: Nguyên nhân hoàn trả (Wrong Size chiếm tỷ trọng áp đảo qua các năm)" },
+          { src: "assets/slides/dt_05_pbi_category_trend.png", cap: "Power BI Line Chart: Biến động theo tháng giữa 4 nhóm ngành (Casual, GenZ, Outdoor, Streetwear)" },
+          { src: "assets/slides/dt_06_revenue_heatmap.png", cap: "Python EDA Heatmap: Doanh thu theo Tháng & Danh mục (Streetwear đạt đỉnh mùa vụ T3–T6)" },
+          { src: "assets/slides/dt_07_revenue_vs_traffic.png", cap: "Python Dual-Axis: Xu hướng Doanh thu vs. Số phiên truy cập (Traffic tăng nhưng Doanh thu giảm sau 2018)" },
+          { src: "assets/slides/dt_08_revenue_vs_promo.png", cap: "Python EDA: Doanh thu vs. Số lượng khuyến mãi (Chứng minh chiết khấu không tương quan thuận với doanh thu)" },
           { src: "assets/datathon_pipeline.png", cap: "Pipeline tổng hợp ETL, Feature Engineering & 3 Track Modeling — Đội 3411" }
         ]
       }

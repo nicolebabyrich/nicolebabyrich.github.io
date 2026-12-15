@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn Thị Kim Oanh — Portfolio | Data Analytics · BA & Automation · E-Commerce Ops</title>
+  <title>Nguyễn Thị Kim Oanh — Portfolio | Data Analytics · Automation · E-Commerce Ops</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Montserrat:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,392 +15,290 @@
       <a href="#home" class="brand">KIM OANH <span class="brand-dot">/</span> PORTFOLIO</a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">MENU</button>
       <nav class="main-nav" id="mainNav">
-        <a href="#home">HOME</a>
-        <a href="#case-studies">CASE STUDIES</a>
-        <a href="#competitions">COMPETITIONS</a>
-        <a href="#about">ABOUT &amp; GRADES</a>
-        <a href="#cvs">TAILORED CVs</a>
-        <a href="#contact">CONTACT</a>
+        <a href="#home" data-route="home">HOME</a>
+        <a href="#me" data-route="me">ME</a>
+        <a href="#competitions" data-route="competitions">COMPETITIONS</a>
+        <a href="#projects" data-route="projects">PROJECTS</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- HERO SECTION (Soft Ice-Blue Editorial Contrast echoing viviatran) -->
-    <section id="home" class="hero-section">
-      <div class="container hero-inner">
-        <div class="hero-eyebrow">DATA ANALYTICS · PROCESS AUTOMATION · BUSINESS &amp; E-COMMERCE OPS</div>
-        <h1 class="hero-title">NGUYỄN THỊ KIM OANH</h1>
-        <p class="hero-subtitle">
-          Sinh viên ngành Thương mại Điện tử (Khoa Hệ thống Thông tin, ĐH Kinh tế - Luật — ĐHQG TP.HCM).
-          Kết hợp <strong>phân tích dữ liệu định lượng</strong>, <strong>tự động hóa quy trình doanh nghiệp (n8n / SAP)</strong>
-          và <strong>tư duy vận hành thương mại điện tử xuyên biên giới</strong> để biến bài toán phức tạp thành quyết định đo lường được.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#case-studies" class="btn btn-dark">EXPLORE CASE STUDIES</a>
-          <a href="#cvs" class="btn btn-outline-dark">DOWNLOAD 7 TAILORED CVs</a>
-          <a href="https://github.com/nicolebabyrich" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">GITHUB PROFILE ↗</a>
+  <main id="appRoot">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="page-view">
+      <!-- Pale Ice-Blue Hero (Clean, Airy, Zero KPI Clutter) -->
+      <div class="hero-section">
+        <div class="container hero-inner">
+          <div class="hero-eyebrow">DATA ANALYTICS · PROCESS AUTOMATION · E-COMMERCE OPERATIONS</div>
+          <h1 class="hero-title">NGUYỄN THỊ KIM OANH</h1>
+          <p class="hero-subtitle">
+            E-Commerce &amp; Information Systems undergraduate (UEL — VNU-HCM).
+            Turning messy operational workflows and large-scale behavioral data into measurable business decisions.
+          </p>
+          <div class="hero-actions">
+            <a href="#competitions" class="btn btn-dark">COMPETITIONS</a>
+            <a href="#projects" class="btn btn-outline-dark">PROJECTS</a>
+            <a href="https://github.com/nicolebabyrich" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">GITHUB PROFILE ↗</a>
+          </div>
         </div>
+      </div>
 
-        <div class="hero-kpis">
-          <div class="kpi-card">
-            <div class="kpi-value">3.32 / 4.0</div>
-            <div class="kpi-label">GPA (8.12/10 · Giỏi · 101 TC)</div>
+      <!-- Latest Work Horizontal Banner -->
+      <div class="section-dark compact-section">
+        <div class="container">
+          <div class="section-label">MY LATEST WORK</div>
+          <div class="latest-banner" data-open-case="invoiceflow" tabindex="0" role="button">
+            <div class="latest-info">
+              <div class="case-meta-line">ENTERPRISE AUTOMATION · COATS FOOTWEAR VIETNAM (08–11/2026)</div>
+              <h2 class="latest-title">INVOICEFLOW E2E — SAP ↔ HẢI QUAN N8N ENGINE</h2>
+              <p class="latest-desc">
+                Tự động hóa đối soát 4 tệp Excel (10.322 dòng SAP HK63 &amp; 1.306 đơn giá PIR) bằng kiến trúc n8n 20 node trên Docker:
+                <strong>14 giây</strong> thực thi, <strong>17/17 test PASS</strong>, <strong>553/553 dòng khớp 100% kế toán</strong>.
+              </p>
+              <span class="inline-link">VIEW CASE STUDY →</span>
+            </div>
+            <div class="latest-thumb">
+              <img src="assets/02_kiem_thu_e2e_human_parity.png" alt="InvoiceFlow E2E Human Parity Test" loading="lazy" />
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-value">2× Á QUÂN</div>
-            <div class="kpi-label">DAZONE 2026 &amp; EcomEdge (AIESEC)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">14s · 100%</div>
-            <div class="kpi-label">n8n Engine · 553/553 Human Parity</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">438K+ ROWS</div>
-            <div class="kpi-label">ZaloPay (301K) &amp; Home Credit (137K)</div>
+
+          <!-- 3-Column Horizontal Competition Highlights (No Vertical Scroll Fatigue) -->
+          <div class="section-label" style="margin-top:44px;">FEATURED COMPETITIONS</div>
+          <div class="home-highlights-grid">
+            <article class="highlight-card" data-open-case="dazone" tabindex="0" role="button">
+              <div class="hc-top">
+                <span class="hc-num">01</span>
+                <span class="hc-tag">FIRST RUNNER-UP · FTU</span>
+              </div>
+              <h3>DAZONE 2026</h3>
+              <p>ZaloPay NPU Quality (301K tx · Power BI) &amp; Home Credit Causal Uplift (137K KH · Qini &amp; Decision Policy) qua 3 vòng thi.</p>
+              <span class="inline-link">VIEW 3 ROUNDS →</span>
+            </article>
+
+            <article class="highlight-card" data-open-case="ecomedge" tabindex="0" role="button">
+              <div class="hc-top">
+                <span class="hc-num">02</span>
+                <span class="hc-tag">FIRST RUNNER-UP · AIESEC</span>
+              </div>
+              <h3>ECOMEDGE</h3>
+              <p>Cross-Border E-Commerce Operating Model (US &amp; SG): Market Research, Channel Strategy &amp; E2E Order/Unit Economics qua 3 vòng.</p>
+              <span class="inline-link">VIEW 3 ROUNDS →</span>
+            </article>
+
+            <article class="highlight-card" data-open-case="datathon" tabindex="0" role="button">
+              <div class="hc-top">
+                <span class="hc-num">03</span>
+                <span class="hc-tag">TEAM LEADER · TEAM 3411</span>
+              </div>
+              <h3>DATATHON 2026</h3>
+              <p>Phát hiện lỗi <code>fill_rate</code> &amp; nghịch lý tồn kho (67.22% Stockout / 80% Overstock) + dự báo SARIMAX, XGBoost, LSTM &amp; TFT.</p>
+              <span class="inline-link">VIEW CASE →</span>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FLAGSHIP CASE STUDIES (Numbered 01-03 Editorial Index) -->
-    <section id="case-studies" class="section-dark">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">PROBLEM → ANALYSIS → EXECUTION → IMPACT</span>
-          <h2 class="display-title">FLAGSHIP CASE STUDIES</h2>
-          <p class="section-desc">
-            Mỗi dự án được cấu trúc theo 4 chặng: <strong>Bài toán</strong> → <strong>Phân tích</strong> → <strong>Thực hiện</strong> → <strong>Kết quả &amp; Bài học</strong>.
-            Bấm vào từng dự án để xem kiến trúc, biểu đồ thật và minh chứng kiểm thử.
-          </p>
+    <!-- ==================== VIEW: COMPETITIONS (Pure 2-Col Visual Gallery) ==================== -->
+    <section id="view-competitions" class="page-view hidden">
+      <div class="container page-container">
+        <div class="page-head">
+          <span class="section-tag">CASE COMPETITIONS · ROUND-BY-ROUND DELIVERABLES</span>
+          <h1 class="display-title">COMPETITIONS</h1>
+          <p class="section-desc">Chọn từng cuộc thi để xem đầy đủ từng vòng (Round), slide bài làm thật, dashboard Power BI và cấu trúc Bài toán → Thực hiện theo dạng carousel.</p>
         </div>
 
-        <div class="case-index-list">
-          <article class="case-index-item" data-case="invoiceflow">
-            <div class="case-num">01</div>
-            <div class="case-body">
-              <div class="case-meta-line">ENTERPRISE AUTOMATION · BA / QC / DATA CONTROLS · COATS FOOTWEAR VIETNAM</div>
-              <h3 class="case-title">INVOICEFLOW E2E — TỰ ĐỘNG HÓA NHẬP LIỆU &amp; ĐỐI SOÁT HÓA ĐƠN SAP ↔ HẢI QUAN</h3>
-              <p class="case-brief">
-                Tái thiết kế quy trình đối soát 4 tệp Excel thủ công tại Bộ phận Tài chính - Kế toán thành hệ thống n8n 20 node chạy Docker:
-                đọc 10.322 dòng SAP HK63 &amp; 1.306 đơn giá PIR, áp cơ chế Fail-Closed (±0,03 USD) và sinh nhật ký kiểm toán SHA-256 trong 14 giây.
-              </p>
-              <div class="case-tags">
-                <span>n8n 20-Node</span><span>Docker</span><span>SAP HK63 / API</span><span>17/17 Tests PASS</span><span>553/553 Parity</span>
-              </div>
-            </div>
-            <div class="case-action">
-              <button class="btn btn-light open-case-btn" data-case="invoiceflow">VIEW CASE STUDY ↗</button>
-            </div>
-          </article>
-
-          <article class="case-index-item" data-case="dazone">
-            <div class="case-num">02</div>
-            <div class="case-body">
-              <div class="case-meta-line">FINTECH DATA ANALYTICS &amp; CAUSAL ML · FIRST RUNNER-UP · DAZONE 2026 (FTU)</div>
-              <h3 class="case-title">ZALOPAY NPU QUALITY &amp; HOME CREDIT CAUSAL UPLIFT DECISION POLICY</h3>
-              <p class="case-brief">
-                Hai chặng phân tích Fintech thực chiến: (Vòng 2) Đánh giá chất lượng 33.659 NPU ZaloPay trên 301.107 giao dịch bằng Power BI &amp; Python;
-                (Vòng 3) Mô hình hóa Causal Uplift (DoWhy + S/T-Learner CatBoost/LightGBM) trên 136.992 KH và tối ưu Business Rule nâng GeoMean lên 1.007.
-              </p>
-              <div class="case-tags">
-                <span>Python</span><span>Power BI</span><span>Causal Uplift (Qini)</span><span>CatBoost / LightGBM</span><span>Decision Policy</span>
-              </div>
-            </div>
-            <div class="case-action">
-              <button class="btn btn-light open-case-btn" data-case="dazone">VIEW CASE STUDY ↗</button>
-            </div>
-          </article>
-
-          <article class="case-index-item" data-case="ecomedge">
-            <div class="case-num">03</div>
-            <div class="case-body">
-              <div class="case-meta-line">CROSS-BORDER OPERATIONS &amp; SUPPLY CHAIN · FIRST RUNNER-UP · ECOMEDGE (AIESEC)</div>
-              <h3 class="case-title">ECOMEDGE — OPERATING MODEL BLUEPRINT &amp; UNIT ECONOMICS XUYÊN BIÊN GIỚI</h3>
-              <p class="case-brief">
-                Chuẩn hóa toàn bộ xương sống vận hành D2C sang thị trường Mỹ &amp; Singapore: thiết kế E2E Order-to-Refund SOP,
-                ma trận RACI, so sánh định lượng Direct vs 3PL vs Amazon FBA, mô hình BEP / Cashflow âm (-45 đến -60 ngày) và xử lý khủng hoảng SLA hoàn tiền 24h.
-              </p>
-              <div class="case-tags">
-                <span>E2E Order Mgmt</span><span>Hybrid FBA/3PL</span><span>RACI &amp; SLA</span><span>Unit Economics &amp; BEP</span><span>Risk Matrix</span>
-              </div>
-            </div>
-            <div class="case-action">
-              <button class="btn btn-light open-case-btn" data-case="ecomedge">VIEW CASE STUDY ↗</button>
-            </div>
-          </article>
-        </div>
-
-        <!-- INTERACTIVE CASE STUDY DETAIL VIEWER -->
-        <div id="caseDetailPanel" class="case-detail-panel hidden" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- COMPETITIONS & RESEARCH GALLERY (2-Column Rounded Visual Grid matching viviatran/competions) -->
-    <section id="competitions" class="section-dark section-bordered">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">COMPETITIONS &amp; ACADEMIC RESEARCH</span>
-          <h2 class="display-title">COMPETITIONS &amp; LABS</h2>
-          <p class="section-desc">
-            Tổng hợp các cuộc thi học thuật, dự án ML/AI và đề tài Nghiên cứu Khoa học (2024–2026). Nhấp vào từng thẻ để xem chi tiết.
-          </p>
-        </div>
-
-        <div class="gallery-grid" id="competitionsGrid">
-          <!-- Card 1 -->
-          <div class="gallery-card" data-modal-type="case" data-target="dazone" tabindex="0" role="button">
+        <div class="gallery-grid">
+          <div class="gallery-card" data-open-case="dazone" tabindex="0" role="button">
             <div class="gallery-thumb">
-              <img src="assets/dazone_cover.png" alt="DAZONE 2026 First Runner-up" loading="lazy" />
-              <span class="gallery-badge">FIRST RUNNER-UP</span>
+              <img src="assets/slides/dz_r32_01.jpg" alt="DAZONE 2026 First Runner-Up" loading="lazy" />
+              <span class="gallery-badge">FIRST RUNNER-UP · 3 ROUNDS</span>
             </div>
             <h3 class="gallery-title">DAZONE 2026 — FTU</h3>
-            <p class="gallery-sub">ZaloPay NPU Quality &amp; Home Credit Causal Uplift Modeling</p>
+            <p class="gallery-sub">Round 2 (ZaloPay Power BI) · Round 3.1 (Home Credit Uplift) · Round 3.2 &amp; Chung kết (Decision Policy)</p>
           </div>
 
-          <!-- Card 2 -->
-          <div class="gallery-card" data-modal-type="case" data-target="ecomedge" tabindex="0" role="button">
+          <div class="gallery-card" data-open-case="ecomedge" tabindex="0" role="button">
             <div class="gallery-thumb">
-              <img src="assets/ecomedge_cover.png" alt="EcomEdge First Runner-up" loading="lazy" />
-              <span class="gallery-badge">FIRST RUNNER-UP</span>
+              <img src="assets/slides/ec_r3_01.jpg" alt="EcomEdge First Runner-Up" loading="lazy" />
+              <span class="gallery-badge">FIRST RUNNER-UP · 3 ROUNDS</span>
             </div>
             <h3 class="gallery-title">ECOMEDGE: NAVIGATE BEYOND BORDERS</h3>
-            <p class="gallery-sub">Cross-Border Operating Model, Fulfillment &amp; Financial Modeling (AIESEC)</p>
+            <p class="gallery-sub">Round 1 (Market &amp; SWOT) · Round 2 (Channel Funnel) · Round 3 (Order Mgmt &amp; Financials)</p>
           </div>
 
-          <!-- Card 3 -->
-          <div class="gallery-card" data-modal-type="extra" data-target="h4tf_s6" tabindex="0" role="button">
-            <div class="gallery-thumb">
-              <img src="assets/cert_h4tf_2nd.png" alt="H4TF E-Commerce Season 6 Second Prize" loading="lazy" />
-              <span class="gallery-badge">2ND PRIZE &amp; TOP 30</span>
-            </div>
-            <h3 class="gallery-title">H4TF E-COMMERCE S6 &amp; CASE MASTER</h3>
-            <p class="gallery-sub">Enzyco TikTok Shop Tết Campaign &amp; Senka Nano/Micro KOL Affiliate Ops</p>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="gallery-card" data-modal-type="extra" data-target="datathon" tabindex="0" role="button">
+          <div class="gallery-card" data-open-case="datathon" tabindex="0" role="button">
             <div class="gallery-thumb thumb-contain">
-              <img src="assets/datathon_pipeline.png" alt="Datathon 2026 Gridbreaker Pipeline" loading="lazy" />
-              <span class="gallery-badge">TEAM LEADER · 3411</span>
+              <img src="assets/datathon_pipeline.png" alt="Datathon 2026 Gridbreaker" loading="lazy" />
+              <span class="gallery-badge">TEAM LEADER · TEAM 3411</span>
             </div>
             <h3 class="gallery-title">DATATHON 2026: THE GRIDBREAKER</h3>
-            <p class="gallery-sub">Inventory Paradox (67.22% Stockout / 80% Overstock) &amp; SARIMAX / TFT Forecasting</p>
+            <p class="gallery-sub">Revenue–Marketing–Inventory Diagnostics (67.22% Stockout / 80% Overstock) &amp; SARIMAX / TFT</p>
           </div>
 
-          <!-- Card 5 -->
-          <div class="gallery-card" data-modal-type="extra" data-target="ai_business" tabindex="0" role="button">
+          <div class="gallery-card" data-open-case="ai_business" tabindex="0" role="button">
             <div class="gallery-thumb thumb-contain">
-              <img src="assets/ai_in_business_arch.png" alt="AI in Business 3 Architecture" loading="lazy" />
-              <span class="gallery-badge">TEAM LEADER · 4SIGHT</span>
+              <img src="assets/ai_in_business_arch.png" alt="AI in Business 3" loading="lazy" />
+              <span class="gallery-badge">TEAM LEADER · TEAM 4SIGHT</span>
             </div>
             <h3 class="gallery-title">AI IN BUSINESS SEASON 3</h3>
             <p class="gallery-sub">AI Mental Health Copilot — Event-Driven &amp; Lambda Architecture (Kafka, Gemini, Vector DB)</p>
           </div>
 
-          <!-- Card 6 -->
-          <div class="gallery-card" data-modal-type="extra" data-target="nckh" tabindex="0" role="button">
-            <div class="gallery-thumb thumb-contain">
-              <img src="assets/cert_sap_2026.png" alt="SAP Vietnam Academic Community Conference 2026 Certificate" loading="lazy" />
-              <span class="gallery-badge">2× PRIORITY APPROVED</span>
+          <div class="gallery-card" data-open-case="h4tf_s6" tabindex="0" role="button">
+            <div class="gallery-thumb">
+              <img src="assets/cert_h4tf_2nd.png" alt="H4TF E-Commerce Season 6" loading="lazy" />
+              <span class="gallery-badge">2ND PRIZE &amp; TOP 30</span>
             </div>
-            <h3 class="gallery-title">SCIENTIFIC RESEARCH &amp; SAP 2026</h3>
-            <p class="gallery-sub">ML Virtual Customer Simulation (2025) &amp; Responsible Agentic AI (2026–2027)</p>
+            <h3 class="gallery-title">H4TF E-COMMERCE S6 &amp; CASE MASTER</h3>
+            <p class="gallery-sub">Enzyco TikTok Shop Tết Campaign (Giải Nhì) &amp; Senka Nano/Micro KOL Affiliate Ops (Top 30)</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT, TRANSCRIPT & JOURNEY (Echoing viviatran/me) -->
-    <section id="about" class="section-dark section-bordered">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">MINDSET · ACADEMIC RECORD · TIMELINE</span>
-          <h2 class="display-title">ABOUT &amp; ACADEMIC RECORD</h2>
+    <!-- ==================== VIEW: PROJECTS (Pure 2-Col Visual Gallery) ==================== -->
+    <section id="view-projects" class="page-view hidden">
+      <div class="container page-container">
+        <div class="page-head">
+          <span class="section-tag">SYSTEMS · BI DASHBOARDS · ML PIPELINES · OPERATIONS</span>
+          <h1 class="display-title">PROJECTS</h1>
+          <p class="section-desc">Các dự án kỹ thuật, phân tích dữ liệu, Power BI Dashboard và mô hình vận hành đi kèm sản phẩm thực tế &amp; mã nguồn GitHub.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card" data-open-case="invoiceflow" tabindex="0" role="button">
+            <div class="gallery-thumb thumb-contain">
+              <img src="assets/02_kiem_thu_e2e_human_parity.png" alt="InvoiceFlow E2E Automation" loading="lazy" />
+              <span class="gallery-badge">PRODUCTION AUTOMATION · GITHUB</span>
+            </div>
+            <h3 class="gallery-title">INVOICEFLOW E2E (COATS FOOTWEAR VN)</h3>
+            <p class="gallery-sub">20-Node n8n &amp; Docker Engine · SAP HK63 ↔ Customs · 14s Runtime · 17/17 Tests · 553/553 Parity</p>
+          </div>
+
+          <div class="gallery-card" data-open-case="dazone" data-open-round="r2" tabindex="0" role="button">
+            <div class="gallery-thumb thumb-contain">
+              <img src="assets/slides/dz_r2_09.jpg" alt="ZaloPay Power BI Dashboard" loading="lazy" />
+              <span class="gallery-badge">POWER BI + PYTHON · GITHUB</span>
+            </div>
+            <h3 class="gallery-title">ZALOPAY NPU QUALITY DASHBOARD &amp; EDA</h3>
+            <p class="gallery-sub">Power BI Matrix + Python Pipeline trên 301.107 giao dịch / 33.659 NPU · 4 Campaign Archetypes</p>
+          </div>
+
+          <div class="gallery-card" data-open-case="dazone" data-open-round="r31" tabindex="0" role="button">
+            <div class="gallery-thumb thumb-contain">
+              <img src="assets/qini_cash.png" alt="Home Credit Causal Uplift Qini" loading="lazy" />
+              <span class="gallery-badge">CAUSAL ML · GITHUB</span>
+            </div>
+            <h3 class="gallery-title">HOME CREDIT CAUSAL UPLIFT &amp; POLICY</h3>
+            <p class="gallery-sub">DoWhy DAG + S/T-Learner (CatBoost/LightGBM) + Business Rule Zone nâng GeoMean 0.990 → 1.007</p>
+          </div>
+
+          <div class="gallery-card" data-open-case="ecomedge" data-open-round="r3" tabindex="0" role="button">
+            <div class="gallery-thumb">
+              <img src="assets/slides/ec_r3_04.jpg" alt="Cross-Border Ops Blueprint" loading="lazy" />
+              <span class="gallery-badge">OPERATIONS BLUEPRINT · GITHUB</span>
+            </div>
+            <h3 class="gallery-title">CROSS-BORDER E-COM OPERATING MODEL</h3>
+            <p class="gallery-sub">E2E Order-to-Refund SOP · Hybrid FBA/3PL · RACI &amp; Unit Economics (US &amp; Singapore)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ME (Compact 2-Col Profile, NO long table) ==================== -->
+    <section id="view-me" class="page-view hidden">
+      <div class="container page-container">
+        <div class="page-head">
+          <span class="section-tag">PRODUCT &amp; DATA MINDSET · UEL VNU-HCM</span>
+          <h1 class="display-title">NGUYỄN THỊ KIM OANH</h1>
+          <p class="section-desc">
+            Sinh viên năm 3 ngành Thương mại Điện tử (Khoa Hệ thống Thông tin, ĐH Kinh tế - Luật — ĐHQG TP.HCM).
+            GPA <strong>3.32/4.0 (8.12/10.0 — Giỏi)</strong> · Top 5 Đầu vào K24 · Học bổng Nâng Bước Thủ Khoa 2024.
+          </p>
         </div>
 
         <div class="pillars-grid">
           <div class="pillar-card">
             <div class="pillar-num">01</div>
             <h3>ANALYTICAL RIGOR</h3>
-            <p>Không dừng ở câu hỏi "cái gì đang xảy ra", luôn kiểm chứng tính toàn vẹn dữ liệu (leakage, lỗi công thức, treatment balance) trước khi kết luận.</p>
+            <p>Luôn kiểm tra data quality, leakage, treatment balance hoặc sai lệch công thức trước khi tối ưu mô hình hay đưa ra kết luận kinh doanh.</p>
           </div>
           <div class="pillar-card">
             <div class="pillar-num">02</div>
             <h3>SYSTEMS BUILDER</h3>
-            <p>Chuyển hóa phân tích nghiệp vụ (BPMN, API Contract, BRD) thành hệ thống vận hành chạy thật với kiểm soát Fail-Closed và audit log truy vết được.</p>
+            <p>Chuyển hóa phân tích nghiệp vụ (BPMN, API Contract, SOP) thành workflow chạy thật với kiểm soát Fail-Closed và audit trail truy vết được.</p>
           </div>
           <div class="pillar-card">
             <div class="pillar-num">03</div>
             <h3>EXECUTION OWNERSHIP</h3>
-            <p>Kinh nghiệm dẫn dắt đội thi (4Sight, 3411, NCKH) và giữ vai trò Trưởng Ban Tổ chức / Trưởng Ban Đối ngoại tại CLB ITB (UEL).</p>
+            <p>Dẫn dắt đội thi (4Sight, 3411, UEcomL) và giữ vai trò Trưởng Ban Tổ chức / Trưởng Ban Đối ngoại tại CLB ITB (UEL).</p>
           </div>
         </div>
 
-        <!-- Relevant Coursework Filterable Table -->
-        <div class="transcript-box">
-          <div class="transcript-header">
-            <div>
-              <h3>BẢNG ĐIỂM CHUYÊN NGÀNH TIÊU BIỂU (CHỈ HIỂN THỊ MÔN ≥ 8.0)</h3>
-              <p class="muted-text">Trích xuất từ Bảng điểm song ngữ UEL (01/12/2026) — 101 tín chỉ · GPA 3.32/4.0 (8.12/10.0 — Giỏi) · Top 5 Đầu vào K24</p>
-            </div>
-            <div class="filter-pills" id="gradeFilters">
-              <button class="pill active" data-cat="all">ALL</button>
-              <button class="pill" data-cat="data">DATA &amp; QUANT</button>
-              <button class="pill" data-cat="systems">SYSTEMS &amp; BA</button>
-              <button class="pill" data-cat="business">BUSINESS &amp; FINANCE</button>
+        <div class="me-two-col">
+          <!-- Left: Compact Journey -->
+          <div class="me-panel">
+            <h3 class="sub-heading">MY JOURNEY (2024 – 2026)</h3>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-date">08/2026 – 11/2026</div>
+                <div class="tl-content">
+                  <h4>Coats Footwear Vietnam — Finance &amp; Automation Intern</h4>
+                  <p>Xây dựng InvoiceFlow E2E (n8n 20 node + Docker + SAP HK63), đạt 14s runtime, 17/17 test PASS, 553/553 Parity.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">2025 – 2026</div>
+                <div class="tl-content">
+                  <h4>2× First Runner-Up (DAZONE 2026 &amp; EcomEdge) + Datathon &amp; AI in Business</h4>
+                  <p>Á quân DAZONE (FTU), Á quân EcomEdge (AIESEC), Giải Nhì Case Master H4TF S6, Nhóm trưởng Datathon 2026 &amp; AI in Business 3.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">10/2024 – Nay</div>
+                <div class="tl-content">
+                  <h4>CLB ITB (UEL) — Head of OC (3T S10) &amp; Head of ER (BI S10)</h4>
+                  <p>Thành viên Đối ngoại BI Mùa 9 → Trưởng BTC chuỗi 3T Mùa 10 (Hoàn thành xuất sắc) → Trưởng Ban Đối ngoại BI Mùa 10.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">06/2024 – 08/2024</div>
+                <div class="tl-content">
+                  <h4>Lazada Express Vietnam &amp; BigSize Ship Co., Ltd.</h4>
+                  <p>Business &amp; Logistics Intern — tư vấn gói giao nhận TMĐT, theo dõi vận đơn và phối hợp xử lý ngoại lệ giao hàng.</p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="table-wrap">
-            <table class="grade-table">
-              <thead>
-                <tr>
-                  <th>MÔN HỌC (BILINGUAL)</th>
-                  <th>NHÓM</th>
-                  <th>TC</th>
-                  <th>HỆ 10</th>
-                  <th>HỆ 4</th>
-                  <th>XẾP LOẠI</th>
-                </tr>
-              </thead>
-              <tbody id="gradeTableBody"></tbody>
-            </table>
-          </div>
-        </div>
 
-        <!-- Reverse-Chronological Journey -->
-        <div class="journey-wrap">
-          <h3 class="sub-heading">MY JOURNEY (2024 – 2026)</h3>
-          <div class="timeline">
-            <div class="tl-item">
-              <div class="tl-date">08/2026 – 11/2026</div>
-              <div class="tl-content">
-                <h4>Coats Footwear Vietnam — Finance &amp; Process Automation Intern</h4>
-                <p>Xây dựng InvoiceFlow E2E (n8n 20 node + Docker + SAP HK63), đạt 17/17 test PASS, 553/553 dòng khớp 100% kế toán, thời gian chạy 14s.</p>
+          <!-- Right: Compact Coursework Chips (>= 8.0 only) -->
+          <div class="me-panel">
+            <div class="grade-head-compact">
+              <h3 class="sub-heading" style="margin-bottom:4px;">COURSEWORK HIGHLIGHTS (≥ 8.0)</h3>
+              <div class="filter-pills" id="gradeFilters">
+                <button class="pill active" data-cat="all">ALL</button>
+                <button class="pill" data-cat="data">DATA</button>
+                <button class="pill" data-cat="systems">SYSTEMS</button>
+                <button class="pill" data-cat="business">BUSINESS</button>
               </div>
             </div>
-            <div class="tl-item">
-              <div class="tl-date">2025 – 2026</div>
-              <div class="tl-content">
-                <h4>2× First Runner-Up (DAZONE 2026 &amp; EcomEdge) + SAP Academic Conference 2026</h4>
-                <p>Á quân DAZONE 2026 (ZaloPay &amp; Home Credit), Á quân EcomEdge (AIESEC), Nhóm trưởng Datathon 2026 &amp; AI in Business 3, 2 đề tài NCKH Ưu tiên phê duyệt.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-date">10/2024 – Nay</div>
-              <div class="tl-content">
-                <h4>CLB Hệ thống Thông tin trong Kinh doanh (ITB Club — UEL)</h4>
-                <p>Thành viên Ban Đối ngoại BI Mùa 9 → Trưởng Ban Tổ chức chuỗi 3T: Next Signal Mùa 10 (Hoàn thành xuất sắc) → Trưởng Ban Đối ngoại BI Mùa 10.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-date">06/2024 – 08/2024</div>
-              <div class="tl-content">
-                <h4>Lazada Express Vietnam &amp; BigSize Ship Co., Ltd. — Business &amp; Logistics Intern</h4>
-                <p>Tư vấn gói vận chuyển tối ưu cho đối tác TMĐT, theo dõi đơn hàng và điều phối xử lý ngoại lệ giao nhận đa bộ phận.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-date">11/2024</div>
-              <div class="tl-content">
-                <h4>University of Economics and Law (VNU-HCM) — K24 Top 5 Admissions</h4>
-                <p>Đạt Top 5 điểm xét tuyển đầu vào Khóa 24 và Học bổng Nâng Bước Thủ Khoa 2024.</p>
-              </div>
-            </div>
+            <div class="grade-chips-grid" id="gradeChipsGrid"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ROLE-BASED CV HUB -->
-    <section id="cvs" class="section-dark section-bordered">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">ATS-READY 1-PAGE CVs</span>
-          <h2 class="display-title">TAILORED CVs BY TARGET ROLE</h2>
-          <p class="section-desc">7 phiên bản CV 1 trang chuẩn ATS (PDF &amp; DOCX) được tinh chỉnh riêng theo từng nhóm vị trí và deadline ứng tuyển.</p>
-        </div>
-        <div class="cv-grid">
-          <div class="cv-card">
-            <div class="cv-tag">DEADLINE 17/12 · FINANCE PRODUCT</div>
-            <h3>CV 05 — Financial Product Dev (SSI)</h3>
-            <p>Tối ưu cho <strong>Chứng khoán SSI (Upzi)</strong>. Nhấn mạnh Customer Journey ZaloPay/Home Credit, UAT 553/553 parity, Power BI &amp; môn Tài chính (8.6 A).</p>
-            <div class="cv-links">
-              <a href="CVs/CV_05_Financial_Product_Dev_SSI.pdf" target="_blank" class="btn btn-light btn-sm">OPEN PDF ↗</a>
-              <a href="CVs/CV_05_Financial_Product_Dev_SSI.docx" download class="btn btn-outline-light btn-sm">DOCX</a>
-            </div>
-          </div>
-
-          <div class="cv-card">
-            <div class="cv-tag">ROLLING ≤17/12 · IT BA &amp; PRODUCT</div>
-            <h3>CV 02 — IT BA / Product / QC</h3>
-            <p>Tối ưu cho <strong>HEINEKEN Digital Product Ebiz (4495060845)</strong>, <strong>MoMo IT BA / PM AI</strong> &amp; <strong>Process Excellence</strong>. Nhấn mạnh SAD 9.6, BPMN, API Contract &amp; UAT.</p>
-            <div class="cv-links">
-              <a href="CVs/CV_02_IT_BA_Digital_Product_Heineken_MoMo.pdf" target="_blank" class="btn btn-light btn-sm">OPEN PDF ↗</a>
-              <a href="CVs/CV_02_IT_BA_Digital_Product_Heineken_MoMo.docx" download class="btn btn-outline-light btn-sm">DOCX</a>
-            </div>
-          </div>
-
-          <div class="cv-card">
-            <div class="cv-tag">ROLLING ≤17/12 · SUPPLY CHAIN</div>
-            <h3>CV 03 — Supply Chain Analytics</h3>
-            <p>Tối ưu cho <strong>HEINEKEN Supply Chain CSLP (4495056948)</strong> &amp; <strong>The Supra CI</strong>. Nhấn mạnh EcomEdge E2E Order Ops, Lazada/BigSize, SAP &amp; Power BI.</p>
-            <div class="cv-links">
-              <a href="CVs/CV_03_Supply_Chain_Order_Mgmt_Heineken.pdf" target="_blank" class="btn btn-light btn-sm">OPEN PDF ↗</a>
-              <a href="CVs/CV_03_Supply_Chain_Order_Mgmt_Heineken.docx" download class="btn btn-outline-light btn-sm">DOCX</a>
-            </div>
-          </div>
-
-          <div class="cv-card">
-            <div class="cv-tag">DEADLINE 23/12 &amp; 31/12 · ECOM &amp; SALES DA</div>
-            <h3>CV 06 — E-Com &amp; Sales DA (Skinetiq / Orion)</h3>
-            <p>Tối ưu cho <strong>Skinetiq (23/12)</strong> &amp; <strong>Orion Vina (31/12)</strong>. Nhấn mạnh <strong>n8n automation</strong>, QA dữ liệu, A/B lift (DAZONE), Shopee/TikTok Shop &amp; Datathon.</p>
-            <div class="cv-links">
-              <a href="CVs/CV_06_Ecom_Sales_DA_Skinetiq_Orion.pdf" target="_blank" class="btn btn-light btn-sm">OPEN PDF ↗</a>
-              <a href="CVs/CV_06_Ecom_Sales_DA_Skinetiq_Orion.docx" download class="btn btn-outline-light btn-sm">DOCX</a>
-            </div>
-          </div>
-
-          <div class="cv-card">
-            <div class="cv-tag">DEADLINE 31/01 · MARKET RESEARCH</div>
-            <h3>CV 07 — Business Research (Ascentium)</h3>
-            <p>Tối ưu cho <strong>Ascentium (31/01)</strong>. Nhấn mạnh Market Research &amp; Entry (EcomEdge US/SG), H4TF S6, Stakeholder Outreach / Business Matching (ITB Club).</p>
-            <div class="cv-links">
-              <a href="CVs/CV_07_Business_Market_Research_Ascentium.pdf" target="_blank" class="btn btn-light btn-sm">OPEN PDF ↗</a>
-              <a href="CVs/CV_07_Business_Market_Research_Ascentium.docx" download class="btn btn-outline-light btn-sm">DOCX</a>
-            </div>
-          </div>
-
-          <div class="cv-card">
-            <div class="cv-tag">DEADLINE 03/02 · MOMO TALENT #1</div>
-            <h3>CV 01 — Data Analytics (MoMo / Geocomply)</h3>
-            <p>Tối ưu cho <strong>MoMo Talent (Data Analytics)</strong> &amp; <strong>Geocomply (AI Fraud)</strong>. Nhấn mạnh DAZONE (301K tx, 137K uplift), Datathon, Python/SQL/Power BI &amp; n8n.</p>
-            <div class="cv-links">
-              <a href="CVs/CV_01_Data_Analytics_MoMo_Geocomply.pdf" target="_blank" class="btn btn-light btn-sm">OPEN PDF ↗</a>
-              <a href="CVs/CV_01_Data_Analytics_MoMo_Geocomply.docx" download class="btn btn-outline-light btn-sm">DOCX</a>
-            </div>
-          </div>
-
-          <div class="cv-card">
-            <div class="cv-tag">AUDIT · RISK · CONTROLS</div>
-            <h3>CV 04 — Audit &amp; Risk (RSM / Deloitte)</h3>
-            <p>Tối ưu cho <strong>RSM Audit Assistant</strong>, <strong>Deloitte IT Audit</strong> &amp; <strong>Geocomply QA</strong>. Nhấn mạnh đối chiếu SAP 0 USD delta, Fail-Closed, BEP/P&amp;L &amp; AI Governance.</p>
-            <div class="cv-links">
-              <a href="CVs/CV_04_Audit_Risk_Controls_RSM_Deloitte.pdf" target="_blank" class="btn btn-light btn-sm">OPEN PDF ↗</a>
-              <a href="CVs/CV_04_Audit_Risk_Controls_RSM_Deloitte.docx" download class="btn btn-outline-light btn-sm">DOCX</a>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- ==================== VIEW: DEDICATED CASE STUDY (DUAL CAROUSELS) ==================== -->
+    <section id="view-case" class="page-view hidden">
+      <div class="container page-container" id="caseRoot"></div>
     </section>
   </main>
 
-  <footer id="contact" class="site-footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <h2 class="footer-title">DROP A LINE</h2>
-        <p class="footer-sub">Sẵn sàng cho kỳ thực tập / trainee full-time 6 tháng từ tháng 01–02/2027 tại TP.HCM.</p>
         <div class="footer-contacts">
           <a href="mailto:oanhntkk24411@st.uel.edu.vn">oanhntkk24411@st.uel.edu.vn</a>
           <span>·</span>
@@ -410,22 +308,13 @@
         </div>
       </div>
       <div class="footer-right">
-        <a href="#home" class="back-to-top">BACK TO TOP ↑</a>
+        <a href="#home" class="back-to-top" id="backToTop">BACK TO TOP ↑</a>
         <div class="copyright">Nguyễn Thị Kim Oanh · University of Economics and Law (VNU-HCM)</div>
       </div>
     </div>
   </footer>
 
-  <!-- EXTRA PROJECT MODAL -->
-  <div id="extraModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-box">
-      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-      <div id="modalBody"></div>
-    </div>
-  </div>
-
-  <!-- IMAGE LIGHTBOX -->
+  <!-- LIGHTBOX -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
     <img id="lightboxImg" src="" alt="" />

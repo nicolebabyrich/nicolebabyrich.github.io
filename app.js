@@ -1,356 +1,634 @@
-const CASE_STUDIES = {
-  invoiceflow: {
-    tag: "CASE 01 · ENTERPRISE PROCESS AUTOMATION & DATA CONTROLS",
-    title: "INVOICEFLOW E2E — TỰ ĐỘNG HÓA ĐỐI SOÁT HÓA ĐƠN SAP ↔ HẢI QUAN",
-    meta: [
-      { label: "Vai trò", val: "BA, Solution Builder & QA/UAT" },
-      { label: "Đơn vị thực tập", val: "Coats Footwear Vietnam (08–11/2026)" },
-      { label: "Công nghệ", val: "n8n (20 nodes) · Docker · JS · ExcelJS · SAP" },
-      { label: "Kết quả xác thực", val: "14s Runtime · 17/17 PASS · 553/553 Parity" },
-    ],
-    github: "https://github.com/nicolebabyrich/invoiceflow-n8n-e2e",
-    stages: [
-      {
-        badge: "01 · BÀI TOÁN (PROBLEM)",
-        heading: "Quy trình đối soát thủ công 4 tệp Excel dễ sai sót & tắc nghẽn cuối tháng",
-        points: [
-          "Bộ phận Tài chính - Kế toán phải đối chiếu thủ công giữa <strong>Bảng kê Tờ khai Hải quan</strong> (<code>BaoCaoToKhai</code>), <strong>SAP Export</strong> (<code>HK63</code>, ~10.322 dòng/tháng), bảng giá gia công <strong>PIR price</strong> (1.306 mã) và mẫu <strong>Viettel e-Invoice</strong>.",
-          "Dữ liệu thực tế phát sinh nhiều ngoại lệ phức tạp: hóa đơn kép (<code>2300009848/9915</code>), hóa đơn lặp trên nhiều tờ khai, dòng <code>Qty = 0</code>, lệch ngày Billing Date so với ngày thông quan, và sai số công thức <code>/10</code> cột AA.",
-          "Kiểm tra bằng mắt không có dấu vết kiểm toán (Audit Log), dễ vỡ công thức <code>#N/A</code>, <code>#REF!</code> và mất thời gian tỷ lệ thuận theo số lượng chứng từ."
-        ]
-      },
-      {
-        badge: "02 · PHÂN TÍCH (ANALYSIS)",
-        heading: "Mô hình hóa BPMN AS-IS / TO-BE & Thiết kế kiểm soát Fail-Closed",
-        points: [
-          "Khảo sát quy trình AS-IS và chuẩn hóa lại luồng TO-BE theo khung tiêu chí <strong>PPAFR</strong> (Šperka &amp; Halaška) và 4 heuristic tái thiết kế của <strong>Dumas</strong>.",
-          "Đặc tả hợp đồng dữ liệu JSON cho 2 cổng đầu vào: <code>LOCAL_FOLDER</code> (đọc file SAP Excel) và <code>SAP_API</code> (<code>YINVLST</code> &amp; <code>TCURR</code>).",
-          "Thiết kế cơ chế chặn cứng <strong>Fail-Closed</strong>: dừng toàn bộ luồng (<code>BLOCKED</code>) nếu thiếu file, sai lệch tổng <code>&gt; ±0,03 USD</code>, phát hiện triệt tiêu âm/dương (<code>absCheck</code>), thiếu đơn giá PIR (<code>#N/A</code>), hoặc chuỗi path traversal (<code>..</code>)."
-        ]
-      },
-      {
-        badge: "03 · THỰC HIỆN (EXECUTION)",
-        heading: "Kiến trúc n8n 20 Node song song + Bộ kiểm thử 17/17 ca tự động",
-        points: [
-          "Đóng gói <strong>n8n v2.4.6 trên Docker</strong> tích hợp <code>exceljs</code> &amp; <code>xlsx</code>; tách Stage 1 chạy song song 2 nhánh (Hải quan &amp; Template || SAP &amp; Tỷ giá) trước khi hội tụ tại Merge <code>08M</code> và lõi xử lý <code>09_engine.js</code>.",
-          "Xử lý tự động toàn bộ 6 nhóm ngoại lệ: tách hóa đơn kép, gộp tờ khai trùng bằng <code>\" và \"</code>, loại 79 dòng <code>Qty = 0</code>, kiểm thử bỏ <code>/10</code> có điều kiện, giữ nguyên trạng thái <code>NOT_UPLOADED_TO_VIETTEL</code> để kế toán duyệt cuối.",
-          "Tự động xuất nhật ký kiểm toán tiếng Việt <code>*_AUDIT.xlsx</code> (múi giờ UTC+7) gắn mã băm <strong>SHA-256</strong> của tệp tờ khai."
-        ]
-      },
-      {
-        badge: "04 · KẾT QUẢ & BÀI HỌC (IMPACT)",
-        heading: "14 giây thực thi · Khớp 100% kế toán thủ công (0 USD chênh lệch)",
-        points: [
-          "<strong>Hiệu năng:</strong> Xử lý 10.322 dòng SAP (lọc 630 dòng khớp → giữ 551 dòng chi tiết + 2 dòng ghi chú = <strong>553 dòng Viettel</strong>) chỉ trong <strong>14 giây</strong> (hỗ trợ tối đa 25.000 dòng/lần chạy).",
-          "<strong>Độ chính xác:</strong> <strong>17/17 kịch bản kiểm thử</strong> (phân vùng tương đương &amp; giá trị biên ±0,03 USD) đạt PASS; đối chiếu E2E Human Parity <strong>553/553 dòng khớp 100%</strong>, <code>delta = 0 USD</code>.",
-          "<strong>Bài học (Self-Reflection):</strong> Trong hệ thống tài chính, nguyên tắc <em>Fail-Closed</em> và <em>Human-in-the-Loop</em> (không tự động phát hành hóa đơn lên cổng thuế mà dừng ở <code>READY_FOR_REVIEW</code>) quan trọng ngang bằng tốc độ xử lý."
-        ]
-      }
-    ],
-    extraHtml: `
-      <div class="case-subblock">
-        <h4>SƠ ĐỒ LUỒNG XỬ LÝ SONG SONG N8N (20 NODE — STAGE 1 MERGE &amp; FAIL-CLOSED ENGINE)</h4>
-        <div style="overflow-x:auto;">
-          <svg viewBox="0 0 920 220" style="width:100%;min-width:680px;height:auto;background:#0a0e17;border-radius:10px;padding:8px;">
-            <defs>
-              <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L7,3 z" fill="#60a5fa" />
-              </marker>
-            </defs>
-            <rect x="14" y="80" width="110" height="52" rx="8" fill="#172554" stroke="#60a5fa"/>
-            <text x="69" y="102" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">01 Form 1-Click</text>
-            <text x="69" y="118" fill="#93c5fd" font-size="10" text-anchor="middle">Params &amp; Mode</text>
+const N8N_FLOW_SVG = `
+  <div class="deck-svg-wrap">
+    <svg viewBox="0 0 920 220" style="width:100%;height:auto;">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#60a5fa" />
+        </marker>
+      </defs>
+      <rect x="14" y="80" width="110" height="52" rx="8" fill="#172554" stroke="#60a5fa"/>
+      <text x="69" y="102" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">01 Form 1-Click</text>
+      <text x="69" y="118" fill="#93c5fd" font-size="10" text-anchor="middle">Params &amp; Mode</text>
+      <rect x="148" y="80" width="118" height="52" rx="8" fill="#172554" stroke="#60a5fa"/>
+      <text x="207" y="102" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">02 Config Guard</text>
+      <text x="207" y="118" fill="#93c5fd" font-size="10" text-anchor="middle">Block Path ".."</text>
+      <rect x="300" y="24" width="210" height="54" rx="8" fill="#111827" stroke="#94a3b8"/>
+      <text x="405" y="46" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nhánh 1: Hải quan &amp; Template</text>
+      <text x="405" y="62" fill="#cbd5e1" font-size="10" text-anchor="middle">03–06 Đọc TK* &amp; Buffer Viettel</text>
+      <rect x="300" y="136" width="210" height="54" rx="8" fill="#111827" stroke="#94a3b8"/>
+      <text x="405" y="158" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nhánh 2: SAP &amp; Tỷ giá</text>
+      <text x="405" y="174" fill="#cbd5e1" font-size="10" text-anchor="middle">06b–08L SAP API / Local HK63 + PIR</text>
+      <rect x="542" y="80" width="96" height="52" rx="8" fill="#1e293b" stroke="#60a5fa"/>
+      <text x="590" y="102" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">08M Merge</text>
+      <text x="590" y="118" fill="#93c5fd" font-size="10" text-anchor="middle">CombineAll</text>
+      <rect x="662" y="72" width="128" height="68" rx="8" fill="#1e3a8a" stroke="#93c5fd"/>
+      <text x="726" y="96" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">09 Engine.js</text>
+      <text x="726" y="112" fill="#e2e8f0" font-size="10" text-anchor="middle">Reconcile ±0.03</text>
+      <text x="726" y="126" fill="#e2e8f0" font-size="10" text-anchor="middle">SHA-256 Audit</text>
+      <rect x="814" y="30" width="94" height="54" rx="8" fill="#064e3b" stroke="#34d399"/>
+      <text x="861" y="53" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">READY (11→16)</text>
+      <text x="861" y="69" fill="#a7f3d0" font-size="9.5" text-anchor="middle">Excel + Archive</text>
+      <rect x="814" y="130" width="94" height="54" rx="8" fill="#7f1d1d" stroke="#f87171"/>
+      <text x="861" y="153" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">BLOCKED (18)</text>
+      <text x="861" y="169" fill="#fecaca" font-size="9.5" text-anchor="middle">Audit Log Only</text>
+      <line x1="124" y1="106" x2="146" y2="106" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="266" y1="96" x2="298" y2="54" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="266" y1="116" x2="298" y2="160" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="510" y1="51" x2="540" y2="96" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="510" y1="163" x2="540" y2="116" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="638" y1="106" x2="660" y2="106" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="790" y1="92" x2="812" y2="60" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrow)"/>
+      <line x1="790" y1="120" x2="812" y2="154" stroke="#f87171" stroke-width="1.6" marker-end="url(#arrow)"/>
+    </svg>
+  </div>
+`;
 
-            <rect x="148" y="80" width="118" height="52" rx="8" fill="#172554" stroke="#60a5fa"/>
-            <text x="207" y="102" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">02 Config Guard</text>
-            <text x="207" y="118" fill="#93c5fd" font-size="10" text-anchor="middle">Block Path ".."</text>
-
-            <rect x="300" y="24" width="210" height="54" rx="8" fill="#111827" stroke="#94a3b8"/>
-            <text x="405" y="46" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nhánh 1: Hải quan &amp; Template</text>
-            <text x="405" y="62" fill="#cbd5e1" font-size="10" text-anchor="middle">03–06 Đọc TK* &amp; Buffer Viettel</text>
-
-            <rect x="300" y="136" width="210" height="54" rx="8" fill="#111827" stroke="#94a3b8"/>
-            <text x="405" y="158" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Nhánh 2: SAP &amp; Tỷ giá</text>
-            <text x="405" y="174" fill="#cbd5e1" font-size="10" text-anchor="middle">06b–08L SAP API / Local HK63 + PIR</text>
-
-            <rect x="542" y="80" width="96" height="52" rx="8" fill="#1e293b" stroke="#60a5fa"/>
-            <text x="590" y="102" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">08M Merge</text>
-            <text x="590" y="118" fill="#93c5fd" font-size="10" text-anchor="middle">CombineAll</text>
-
-            <rect x="662" y="72" width="128" height="68" rx="8" fill="#1e3a8a" stroke="#93c5fd"/>
-            <text x="726" y="96" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">09 Engine.js</text>
-            <text x="726" y="112" fill="#e2e8f0" font-size="10" text-anchor="middle">Reconcile ±0.03</text>
-            <text x="726" y="126" fill="#e2e8f0" font-size="10" text-anchor="middle">SHA-256 Audit</text>
-
-            <rect x="814" y="30" width="94" height="54" rx="8" fill="#064e3b" stroke="#34d399"/>
-            <text x="861" y="53" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">READY (11→16)</text>
-            <text x="861" y="69" fill="#a7f3d0" font-size="9.5" text-anchor="middle">Excel + Archive</text>
-
-            <rect x="814" y="130" width="94" height="54" rx="8" fill="#7f1d1d" stroke="#f87171"/>
-            <text x="861" y="153" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">BLOCKED (18)</text>
-            <text x="861" y="169" fill="#fecaca" font-size="9.5" text-anchor="middle">Audit Log Only</text>
-
-            <line x1="124" y1="106" x2="146" y2="106" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-            <line x1="266" y1="96" x2="298" y2="54" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-            <line x1="266" y1="116" x2="298" y2="160" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-            <line x1="510" y1="51" x2="540" y2="96" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-            <line x1="510" y1="163" x2="540" y2="116" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-            <line x1="638" y1="106" x2="660" y2="106" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-            <line x1="790" y1="92" x2="812" y2="60" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrow)"/>
-            <line x1="790" y1="120" x2="812" y2="154" stroke="#f87171" stroke-width="1.6" marker-end="url(#arrow)"/>
-          </svg>
-        </div>
-      </div>
-    `,
-    artifacts: [
-      { src: "assets/01_kiem_thu_thanh_phan_17_cases.png", cap: "Bộ kiểm thử tự động thành phần & hợp đồng dữ liệu: 17/17 ca kiểm thử PASS." },
-      { src: "assets/02_kiem_thu_e2e_human_parity.png", cap: "Kiểm thử toàn trình E2E & Human Parity: 553/553 dòng khớp 100% tệp kế toán thủ công." },
-      { src: "assets/03_audit_html_e2e_20260814.png", cap: "Báo cáo kiểm toán Audit HTML/JSON chi tiết từng bước đối soát (delta = 0 USD)." },
-      { src: "assets/04_audit_excel_kientap_main_20260814.png", cap: "Nhật ký kiểm toán Excel tiếng Việt (*_AUDIT.xlsx) kèm mã băm SHA-256." }
-    ]
-  },
-
+const CASES = {
   dazone: {
-    tag: "CASE 02 · FINTECH ANALYTICS & CAUSAL UPLIFT · FIRST RUNNER-UP (DAZONE 2026)",
-    title: "ZALOPAY NPU QUALITY (301K TX) & HOME CREDIT CAUSAL UPLIFT POLICY (137K KH)",
-    meta: [
-      { label: "Thành tích", val: "Á quân (First Runner-Up) — FTU DAZONE 2026" },
-      { label: "Quy mô dữ liệu", val: "301.107 giao dịch ZaloPay · 136.992 KH Home Credit" },
-      { label: "Công cụ & Mô hình", val: "Python · Power BI · DoWhy · CatBoost · LightGBM · Qini" },
-      { label: "Chỉ số cốt lõi", val: "Cash Qini 0.097/0.101 · Card 0.028/0.030 · GeoMean 1.007" },
-    ],
+    backTo: "competitions",
+    tag: "FTU DAZONE 2026 · FIRST RUNNER-UP (TEAM THE OUTLIERS)",
+    title: "DAZONE 2026 — ZALOPAY NPU & HOME CREDIT CAUSAL UPLIFT",
     github: "https://github.com/nicolebabyrich/dazone-2026-fintech-analytics",
-    stages: [
+    rounds: [
       {
-        badge: "01 · BÀI TOÁN (PROBLEM)",
-        heading: "Tăng trưởng bền vững thay vì 'đốt tiền' mua số lượng ảo",
-        points: [
-          "<strong>Vòng 2 — ZaloPay:</strong> Doanh nghiệp thu hút được 33.659 New Payment Users (NPU), nhưng cần phân biệt đâu là NPU bền vững thực sự và đâu là nhóm chỉ săn khuyến mãi một lần rồi rời bỏ.",
-          "<strong>Vòng 3 — Home Credit (HouseCredit):</strong> Với telesales capacity hữu hạn trên 136.992 KH train và 34.080 KH test, cần quyết định <em>gọi Cash Loan hay Credit Card trước</em> cho từng khách hàng để tối đa hóa chuyển đổi gia tăng (incremental gain), không phải dự đoán ai vốn đã muốn mua."
+        id: "r2",
+        label: "Round 2 · ZaloPay NPU & Power BI",
+        metrics: [
+          { k: "Dữ liệu", v: "301.107 giao dịch · 33.659 NPUs" },
+          { k: "Công cụ", v: "Power BI Dashboard · Python EDA" },
+          { k: "Chất lượng NPU", v: "66.2% Sustainable vs. 39.1% Promo-Only" },
+          { k: "ROI Benchmark", v: "74.4x Organic vs. 9.6x Volume Promo" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN (ROUND 2)",
+            heading: "ZaloPay đang kéo NPU bền vững hay chỉ tạo 'thợ săn khuyến mãi'?",
+            points: [
+              "Doanh nghiệp acquire được <strong>33.659 New Payment Users</strong>, nhưng cần trả lời: người dùng có tiếp tục giao dịch khi hết ưu đãi và có mở rộng sang dịch vụ tài chính không?",
+              "Bài toán đòi hỏi thiết kế hệ đo lường chất lượng NPU đa chiều kết hợp Power BI Dashboard tương tác và Python pipeline."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH (ROUND 2)",
+            heading: "Mô hình NPU Quality Score (0–5) & 4 Campaign Archetypes",
+            points: [
+              "Định nghĩa 3 trụ cột hành vi: <strong>Retention</strong> (repeat_tx), <strong>Organic Independence</strong> (non-promo ratio) và <strong>Ecosystem Breadth</strong>.",
+              "Kết quả: <strong>66,2% Sustainable</strong>, 23,0% One-and-done, <strong>39,1% phụ thuộc promo 100%</strong>; 97,1% sticky ở Obligation Payment nhưng rất ít cross-sell sang Financial Services."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN (ROUND 2)",
+            heading: "Power BI Executive Dashboard & Tái phân bổ ngân sách",
+            points: [
+              "Xây dựng Power BI Dashboard đa trang (Overview, NPU Quality, Behaviour, Cohort, Campaign Quality Matrix) đối chiếu từng chiến dịch (ví dụ <code>8300</code> vs <code>10637</code>).",
+              "Phân tách 4 nhóm chiến dịch: cắt giảm <strong>Subsidy Trap</strong> (9037/10249 đốt 50K–100K VND) để dồn vào <strong>Organic Multiplier</strong> (7623/9448 ROI 68.8x–74.4x)."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ & ĐỀ XUẤT",
+            heading: "Đề xuất Financial Services Hub & Vào thẳng Vòng 3",
+            points: [
+              "Định hướng chuyển ZaloPay từ <em>Utility Payment Tool</em> (activation lag ~436 ngày) sang <strong>Trạm Tài chính Cá nhân (Financial Services Hub)</strong>.",
+              "Bài làm hoàn chỉnh cả code Python EDA, báo cáo định lượng và Wireframe/Power BI đưa đội The Outliers tiến thẳng vào Chung kết."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/dz_r2_09.jpg", cap: "Slide 9 (Round 2): Campaign Quality Matrix & Power BI Dashboard (Campaign 8300 vs 10637)" },
+          { src: "assets/slides/dz_r2_10.jpg", cap: "Slide 10 (Round 2): Business Decision — Trạm Tài chính Cá nhân (Financial Services Hub)" },
+          { src: "assets/slides/dz_r2_04.jpg", cap: "Slide 4 (Round 2): Overview Dashboard — NPUs by Month, Category & Avg Discount Overtime" },
+          { src: "assets/slides/dz_r2_05.jpg", cap: "Slide 5 (Round 2): NPU Quality — Activation Velocity & Repeat Non-Promo Rate (78.13%)" },
+          { src: "assets/slides/dz_r2_07.jpg", cap: "Slide 7 (Round 2): Cohort Funnel & Cross-Sell Behavioral Flow Matrix" },
+          { src: "assets/campaign_quality_vs_cost.png", cap: "Python EDA Plot: 4 Campaign Archetypes (Organic Multiplier vs Subsidy Trap)" },
+          { src: "assets/ecosystem_behavioral_flow.png", cap: "Python EDA Plot: Ecosystem Behavioral Flow Heatmap" }
         ]
       },
       {
-        badge: "02 · PHÂN TÍCH (ANALYSIS)",
-        heading: "NPU Quality Framework (ZaloPay) & Causal Shift (Home Credit)",
-        points: [
-          "<strong>ZaloPay (301.107 giao dịch):</strong> Xây dựng mô hình <strong>NPU Quality Score (0–5 điểm)</strong> từ 3 trụ cột (Retention, Tỷ lệ Organic, Mở rộng danh mục). Kết quả toàn hệ thống: 66,2% Sustainable vs. 33,8% Unsustainable; 23,0% One-and-done; <strong>39,1% phụ thuộc khuyến mãi 100%</strong>.",
-          "Phân loại <strong>4 Campaign Archetypes</strong>: phát hiện nhóm <em>Organic Multiplier</em> (Campaign 7623: chi phí 10K VND, 79,4% sustainable, ROI <strong>74,4x</strong>) vượt xa nhóm <em>Subsidy Trap</em> (Campaign 9037/10249: đốt 50K–100K VND, ROI chỉ 17,9x–22,7x) và nhóm <em>Volume Promo</em> (8932: ROI 9,6x).",
-          "<strong>Home Credit:</strong> Tái khung bài toán từ Propensity sang <strong>Causal Uplift</strong>; kiểm chứng phân phối treatment gần ngẫu nhiên (<code>max |SMD| = 0,0659</code>, <code>Cramér's V = 0,026</code>, assignment AUC 0,582–0,585) và vẽ Causal DAG bằng <strong>DoWhy</strong>."
+        id: "r31",
+        label: "Round 3.1 · Home Credit Causal Uplift",
+        metrics: [
+          { k: "Dữ liệu", v: "136.992 Train · 34.080 Test" },
+          { k: "Causal Balance", v: "max |SMD| 0.0659 · Propensity AUC 0.582" },
+          { k: "Cash Loan Best", v: "S-Learner CatBoost (Qini 0.0967)" },
+          { k: "Credit Card Best", v: "T-Learner LightGBM (Qini 0.0275)" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN (ROUND 3.1)",
+            heading: "Chọn truyền thông Cash hay Card trước dưới capacity telesales hữu hạn?",
+            points: [
+              "Với 136.992 khách hàng lịch sử và 34.080 khách hàng test, không thể gọi đại trà vì sẽ lãng phí vào nhóm <em>Sure Things</em> hoặc gây phản tác dụng ở <em>Sleeping Dogs</em>.",
+              "Cần ước lượng <strong>incremental uplift</strong> riêng cho Cash Loan và Credit Card, tối ưu chỉ số <strong>Qini Coefficient</strong>."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH (ROUND 3.1)",
+            heading: "Causal DAG (DoWhy) & Phát hiện tín hiệu từ Missing Values",
+            points: [
+              "Kiểm chứng treatment gần ngẫu nhiên (<code>SMD &lt; 0.066</code>, <code>Cramér's V &lt; 0.03</code>), xây Causal Graph bằng <strong>DoWhy</strong>.",
+              "Phát hiện 21 cột thiếu ≥10% mang ý nghĩa 'chưa có lịch sử'; tạo missing-flag giúp Cash Qini tăng &gt;30%, trong khi Card nhạy theo độ gần của đơn vay (SHAP)."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN (ROUND 3.1)",
+            heading: "Benchmark 8 Uplift Learners & Tự kiểm chứng hàm Qini",
+            points: [
+              "Xây package Python tái lập 1 lệnh (<code>src/</code> + 9 notebooks) chạy 8 mô hình: Random, Propensity, S-Learner CatBoost, T-Learner (Logistic, HistGB, LightGBM, CatBoost) và Rank-Average Ensemble.",
+              "Tự lập trình metric Qini đối chiếu khớp 4 chữ số thập phân với <code>scikit-uplift</code>; xác thực 60/60 <code>project_checks</code> PASS."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ & BÀI HỌC",
+            heading: "S-Learner thắng Cash (0.0967) · T-LightGBM thắng Card (0.0275)",
+            points: [
+              "Insight kỹ thuật quan trọng: T-Learner trừ 2 xác suất nhiễu nên phương sai cao khi hiệu ứng nhỏ — do đó chọn <strong>S-Learner CatBoost</strong> cho Cash (0.0967) và <strong>T-Learner LightGBM</strong> cho Card (0.0275).",
+              "Phân bổ 34.080 khách hàng vào 5 nhóm: Cash Priority, Card Priority, Human Review, No Target, Avoid."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/dz_r31_04.jpg", cap: "Slide Vòng 3.1: SHAP Uplift Dependence Plots (Card vs Cash)" },
+          { src: "assets/qini_cash.png", cap: "Qini Curve (Cash Loan): S-Learner CatBoost (Qini 0.0967) vượt Propensity & T-Learner" },
+          { src: "assets/qini_card.png", cap: "Qini Curve (Credit Card): T-Learner LightGBM (Qini 0.0275)" },
+          { src: "assets/covariate_smd.png", cap: "Pre-Treatment Balance Check: Tất cả covariates có |SMD| < 0.066" },
+          { src: "assets/slides/dz_r31_07.jpg", cap: "Slide Vòng 3.1: Kiến trúc Pipeline Modeling & Feature Engineering" },
+          { src: "assets/slides/dz_r31_09.jpg", cap: "Slide Vòng 3.1: Business Recommendation Framework 5 Nhóm" }
         ]
       },
       {
-        badge: "03 · THỰC HIỆN (EXECUTION)",
-        heading: "8 Mô hình Uplift, Hàm Qini tự kiểm chứng & Policy Score 5 Nhóm",
-        points: [
-          "Tạo missing-flag cho 21 cột thiếu ≥10% (giữ tín hiệu lịch sử giúp Cash Qini tăng &gt;30%), chuẩn hóa log-transform tiền tệ, phân tách pipeline CatBoost vs. Sklearn/LightGBM.",
-          "So sánh <strong>8 phương pháp</strong> (Random, Propensity, S-Learner CatBoost, T-Learner Logistic/HistGB/LightGBM/CatBoost, Rank-Average Ensemble); tự lập trình <strong>Qini</strong> đối chiếu khớp 4 chữ số thập phân với <code>scikit-uplift</code>.",
-          "<strong>Nâng cấp Vòng 3.2:</strong> Chuyển từ pure uplift sang <strong>Policy Score</strong> kết hợp 3 thành phần (Uplift + Expected Conversion + Product Purity) và phân thành <strong>5 nhóm hành động</strong>: <em>Cash Priority</em>, <em>Card Priority</em>, <em>Business Rule Zone</em> (xử lý vùng xám sát nút bằng Cash-Fit / Card-Fit Score), <em>No Target</em>, <em>Avoid</em> (Sleeping Dogs)."
-        ]
-      },
-      {
-        badge: "04 · KẾT QUẢ & BÀI HỌC (IMPACT)",
-        heading: "Á quân DAZONE 2026 — Nâng GeoMean từ 0,990 lên 1,007",
-        points: [
-          "<strong>Kết quả Qini:</strong> Cash đạt <strong>0,0967</strong> (0,101 trên Re-balanced Validation) với <strong>S-Learner CatBoost</strong>; Card đạt <strong>0,0275</strong> (0,030 trên Re-balanced) với <strong>T-Learner LightGBM</strong>.",
-          "<strong>Hiệu quả Policy:</strong> Bổ sung Business Rule Zone giúp <strong>Geometric Mean tăng từ 0,990 lên 1,007</strong> so với baseline thuần model-driven.",
-          "<strong>Bài học trung thực:</strong> T-Learner bị phương sai cao khi hiệu ứng nhỏ (trừ 2 xác suất nhiễu), nên S-Learner đơn giản lại thắng ở bài toán Cash; đồng thời luôn ưu tiên kiểm soát overfitting giữa Validation và Test (nhận xét từ BGK)."
+        id: "r32",
+        label: "Round 3.2 & Chung kết · Decision Policy",
+        metrics: [
+          { k: "Policy Upgrade", v: "Uplift + Expected Conv + Purity" },
+          { k: "Vùng xám", v: "Business Rule Zone (Cash-Fit / Card-Fit)" },
+          { k: "Validation", v: "Re-balanced 50/50 (Cash 0.101 · Card 0.030)" },
+          { k: "Kết quả chung cuộc", v: "GeoMean 0.990 → 1.007 · Á QUÂN" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN (ROUND 3.2)",
+            heading: "Từ điểm Uplift thô sang Quyết định phân bổ tối ưu Geometric Mean",
+            points: [
+              "Vòng 3.1 mới xếp hạng uplift riêng lẻ, chưa giải quyết bài toán phân bổ Cash vs Card khi điểm hai sản phẩm sát nút (vùng xám) và Cash đang áp đảo Card.",
+              "Mục tiêu Vòng 3.2 & Chung kết là tối ưu đồng thời 3 tỷ lệ qua <strong>Geometric Mean = ∛(r_cash × r_card × r_total)</strong>."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH (ROUND 3.2)",
+            heading: "Potential Outcome Framework & 8 Xác suất gốc",
+            points: [
+              "Kết hợp 8 xác suất có điều kiện <code>P(Cash/Card/Both/None | Treatment)</code> để tính <strong>Policy Score</strong> gồm 3 thành phần: Uplift + Expected Conversion + Product Purity.",
+              "Thiết kế Re-balanced Validation (50% Cash / 50% Card) để đánh giá công bằng giữa hai sản phẩm."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN (ROUND 3.2)",
+            heading: "2 Lớp Rule-Based xử lý Business Rule Zone",
+            points: [
+              "Khi <code>|cash_score - card_score| ≤ tie_eps</code>, chuyển khách vào <strong>Business Rule Zone</strong> thay vì để mô hình quyết định cứng theo nhiễu.",
+              "Áp dụng bộ điểm nghiệp vụ <strong>Cash-Fit Score</strong> vs <strong>Card-Fit Score</strong> (tối đa 5 điểm từ risk, payment stability, loan/card history) kết hợp Priority Ranking 2 chiều theo Top 10%–30% capacity."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ CHUNG CUỘC",
+            heading: "Đạt Á Quân DAZONE 2026 — GeoMean tăng từ 0,990 lên 1,007",
+            points: [
+              "Bổ sung Business Rule Zone giúp <strong>Geometric Mean tăng từ 0,990 lên 1,007</strong> (Qini Re-balanced: Cash <strong>0.101</strong>, Card <strong>0.030</strong>).",
+              "Đạt danh hiệu <strong>First Runner-Up (Á quân) DAZONE 2026</strong> tại Đêm Chung kết FTU."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/dz_r32_01.jpg", cap: "Slide 1 (Vòng 3.2): Từ Uplift Signal đến Decision Policy" },
+          { src: "assets/slides/dz_r32_07.jpg", cap: "Slide 10 (Vòng 3.2): Policy Scoring Function (Uplift + Expected Conversion + Purity)" },
+          { src: "assets/slides/dz_r32_08.jpg", cap: "Slide 11 (Vòng 3.2): Logic chia 5 Nhóm Hành động & Business Rule Zone" },
+          { src: "assets/slides/dz_r32_09.jpg", cap: "Slide 13 (Vòng 3.2): Kết quả thực nghiệm — GeoMean 1.007 vs Baseline 0.990" },
+          { src: "assets/slides/dz_r32_10.jpg", cap: "Slide 14 (Vòng 3.2): Re-balanced Validation (Cash 0.101 · Card 0.030)" },
+          { src: "assets/slides/dz_r32_11.jpg", cap: "Slide 15 (Vòng 3.2): Assumption Framework — Từ Data đến Product Strategy" },
+          { src: "assets/cert_dazone.png", cap: "Giấy Chứng nhận Á quân (First Runner-Up) DAZONE 2026 — ĐH Ngoại thương (FTU)" }
         ]
       }
-    ],
-    extraHtml: `
-      <div class="case-subblock">
-        <h4>BẢNG SO SÁNH MÔ HÌNH UPLIFT (QINI CHUẨN HÓA TRÊN VALIDATION 25% STRATIFIED)</h4>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>Bài toán</th><th>Mô hình tốt nhất</th><th>Qini_norm (Stratified)</th><th>Qini_norm (Re-balanced)</th><th>Phát hiện chính</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Cash Loan Uplift</strong></td><td>S-Learner CatBoost</td><td><strong>0.0967</strong></td><td><strong>0.101</strong></td><td>Vượt trội T-Learner (0.0472) &amp; Propensity (0.0904); Uplift@10% = 0.0878</td></tr>
-              <tr><td><strong>Credit Card Uplift</strong></td><td>T-Learner LightGBM</td><td><strong>0.0275</strong></td><td><strong>0.030</strong></td><td>Tín hiệu Card yếu (base 2.7%); cần chọn lọc gắt và kết hợp Business Rule</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `,
-    artifacts: [
-      { src: "assets/cert_dazone.png", cap: "Giấy Chứng nhận Á quân (First Runner-Up) DAZONE 2026 — Trường ĐH Ngoại thương (FTU)." },
-      { src: "assets/campaign_quality_vs_cost.png", cap: "ZaloPay: 4 Campaign Archetypes (Organic Multiplier 7623/9448 vs. Subsidy Trap 9037/10249)." },
-      { src: "assets/ecosystem_behavioral_flow.png", cap: "ZaloPay: Ma trận dịch chuyển hành vi trong hệ sinh thái (97.1% sticky Obligation, 30.2% Goods → Daily)." },
-      { src: "assets/qini_cash.png", cap: "Home Credit: Qini Curve bài toán Cash Loan — S-Learner CatBoost (Qini 0.0967) dẫn đầu." },
-      { src: "assets/dazone_business_rule.png", cap: "Vòng 3.2: Bổ sung Business Rule Zone nâng Geometric Mean từ 0.990 lên 1.007." }
     ]
   },
 
   ecomedge: {
-    tag: "CASE 03 · CROSS-BORDER OPERATIONS & SUPPLY CHAIN · FIRST RUNNER-UP",
-    title: "ECOMEDGE — OPERATING MODEL BLUEPRINT & UNIT ECONOMICS XUYÊN BIÊN GIỚI",
-    meta: [
-      { label: "Thành tích", val: "Á quân (First Runner-Up) — AIESEC EcomEdge (Đội UECOML)" },
-      { label: "Phạm vi", val: "Mở rộng D2C Việt Nam sang Mỹ & Singapore (Amazon, TikTok Shop, Shopee SG)" },
-      { label: "Trọng tâm", val: "E2E Order-to-Refund · Hybrid FBA/3PL · RACI · BEP & Risk Matrix" },
-      { label: "Mục tiêu thiết kế", val: "Doanh thu ≥ $2.5M · CSAT > 85% · Net Margin ≥ 12%" },
-    ],
+    backTo: "competitions",
+    tag: "AIESEC ECOMEDGE: NAVIGATE BEYOND BORDERS · FIRST RUNNER-UP (TEAM UECOML)",
+    title: "ECOMEDGE — CROSS-BORDER E-COMMERCE STRATEGY & OPERATIONS",
     github: "https://github.com/nicolebabyrich/ecomedge-crossborder-ops",
-    stages: [
+    rounds: [
       {
-        badge: "01 · BÀI TOÁN (PROBLEM)",
-        heading: "Thách thức vận hành & dòng tiền âm khi D2C Việt Nam tiến ra Mỹ & Singapore",
-        points: [
-          "Thương hiệu nội địa (Avera — POD &amp; Bạc 925; Brand Avelin — Thời trang D2C) đối mặt tỷ lệ hoàn hàng cao (15%–22% nếu ship thẳng từ VN), lead time kéo dài (9–16 ngày) và chưa có hệ thống OMS/ERP chuẩn.",
-          "Giới hạn tài chính khắt khe: Working Capital $70K–$100K, trần burn rate $8K–$12K/tháng, vòng quay dòng tiền (Cash Conversion Cycle) âm <strong>-45 đến -60 ngày</strong>.",
-          "<strong>Biến cố nâng cao:</strong> TikTok Shop US đột ngột yêu cầu xử lý refund <strong>≤ 24h</strong> (nếu chậm bị auto-refund + phạt 2,2% đơn hàng; quá hạn &gt;4%/tháng bị bóp traffic) và đối thủ Singapore giao trong 1,8–2,2 ngày (SLA 96%)."
+        id: "r1",
+        label: "Round 1 · Market Research & PPO",
+        metrics: [
+          { k: "Doanh nghiệp", v: "Avera (POD & Bạc 925 · 32 tỷ/năm)" },
+          { k: "Thị trường mục tiêu", v: "Mỹ (Amazon US · B2C)" },
+          { k: "Trọng tâm", v: "SWOT · Market Sizing · PPO Listing" },
+          { k: "Kết quả", v: "Vượt qua Vòng 1 toàn quốc" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN (ROUND 1)",
+            heading: "Đưa doanh nghiệp POD & Trang sức bạc 925 Việt Nam tiến vào Amazon US",
+            points: [
+              "Avera có sẵn xưởng 250m², kho riêng và doanh thu Shopee ~32 tỷ/năm, nhưng chưa có chứng nhận quốc tế và kinh nghiệm vận hành Amazon US.",
+              "Cần đánh giá thực trạng nội lực, xu hướng tiêu dùng Mỹ và tối ưu chuẩn listing PPO."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH (ROUND 1)",
+            heading: "Source of Growth, SWOT & Quy định pháp lý xuất khẩu Mỹ",
+            points: [
+              "Xác định Winning Point nằm ở giao điểm năng lực cá nhân hóa nhanh và phân khúc niche gifting/identity tại Mỹ.",
+              "Phân tích rào cản hoàn trả cao của thời trang (20–40%) và yêu cầu pháp lý/bao bì thị trường Mỹ."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN (ROUND 1)",
+            heading: "Tối ưu form bài đăng PPO & SOP Kho – Fulfillment bước đầu",
+            points: [
+              "Đề xuất 5–10 mẫu tiêu đề chuẩn SEO Amazon, quy chuẩn hình ảnh và description nhấn mạnh giá trị cá nhân hóa.",
+              "Thiết kế sơ đồ phân khu kho (Fast-movers vs Slow-movers), QC đầu vào và lộ trình FBA/FBM."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ (ROUND 1)",
+            heading: "Đặt nền móng dữ liệu thị trường cho chiến lược đa kênh ở Vòng 2 & 3",
+            points: [
+              "Hoàn thiện bộ slide phân tích thị trường & đề xuất sản phẩm giúp đội UECOML lọt vào vòng tiếp theo."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/ec_r1_01.jpg", cap: "Slide 1 (Vòng 1): Business Case 01 — Team UEcomL" },
+          { src: "assets/slides/ec_r1_02.jpg", cap: "Slide 4 (Vòng 1): Phân tích bối cảnh & xu hướng thị trường Mỹ" },
+          { src: "assets/slides/ec_r1_03.jpg", cap: "Slide 8 (Vòng 1): Company Understanding — Source of Growth & SWOT Model" },
+          { src: "assets/slides/ec_r1_04.jpg", cap: "Slide 12 (Vòng 1): Phân tích khách hàng mục tiêu & xu hướng tiêu dùng" },
+          { src: "assets/slides/ec_r1_05.jpg", cap: "Slide 16 (Vòng 1): Đề xuất tối ưu sản phẩm & cấu trúc bài đăng PPO" },
+          { src: "assets/slides/ec_r1_06.jpg", cap: "Slide 20 (Vòng 1): Kế hoạch triển khai & giảm thiểu rào cản gia nhập" }
         ]
       },
       {
-        badge: "02 · PHÂN TÍCH (ANALYSIS)",
-        heading: "Đánh giá định lượng 3 mô hình Fulfillment & Phân rã Unit Economics",
-        points: [
-          "So sánh đa chiều <strong>Direct VN→US</strong> ($8,9–13,5/đơn; 9–16 ngày; hoàn 15–22%) vs. <strong>3PL US</strong> ($3,8–6,2/đơn; 2–5 ngày; hoàn 5–12%) vs. <strong>Amazon FBA</strong> ($4,6–7,9/đơn; 1–3 ngày Prime; hoàn 4–10%).",
-          "Đề xuất <strong>Mô hình Hybrid dứt khoát</strong> (không trả lời nước đôi): <strong>Amazon FBA</strong> cho hàng POD/Fast-movers để lấy Prime Badge &amp; tối ưu Buy Box; <strong>3PL / FBM</strong> cho trang sức bạc 925 hoặc SKU cần kiểm soát packaging, biên lợi nhuận và tùy chỉnh cá nhân hóa.",
-          "Phân rã Unit Economics từ AOV ($24–$42) → COGS ($6,2–$14) → Fulfillment → Phí sàn → Ads (ROAS ≥ 3,5x) → Phí thanh toán → Chi phí hoàn trả để xác định <strong>Break-Even Point (BEP)</strong> cho từng thị trường."
+        id: "r2",
+        label: "Round 2 · Platform Funnel & Growth",
+        metrics: [
+          { k: "Bài toán", v: "Chẩn đoán Funnel nền tảng Crossaro" },
+          { k: "Triệu chứng", v: "40K Traffic · Sign-up 2.4% · Activation ↓ 30%" },
+          { k: "Phát hiện lõi", v: "Lỗi nằm ở Down-Funnel (Sau Click)" },
+          { k: "Kết quả", v: "Tiến thẳng Chung kết Vòng 3" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN (ROUND 2)",
+            heading: "Traffic 40.000 nhưng Activation tụt từ 36% xuống 30% — Nghẽn ở đâu?",
+            points: [
+              "Doanh nghiệp nền tảng Crossaro có traffic ổn định nhưng tỷ lệ seller mới kích hoạt đơn đầu tiên giảm mạnh.",
+              "Đội thi phải loại trừ các giả thuyết sai và xác định đúng điểm gãy của phễu tăng trưởng."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH (ROUND 2)",
+            heading: "Loại trừ Upper-Funnel & Khoanh vùng Down-Funnel",
+            points: [
+              "Chứng minh bằng số liệu: ngay cả khi tăng sign-up +50% (2.4% → 3.6%), GMV vẫn không tăng đáng kể vì <strong>Activation mới là nút thắt cổ chai</strong>.",
+              "Seller lâu năm không gặp vấn đề UX → lỗi không nằm ở giao diện mà nằm ở khả năng giúp seller mới ra đơn đầu tiên."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN (ROUND 2)",
+            heading: "Tái thiết kế Onboarding & Seller Enablement",
+            points: [
+              "Đề xuất giải pháp kích hoạt sau đăng ký (listing optimization, kênh chuyển đổi nhanh và hỗ trợ đơn hàng đầu tiên)."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ (ROUND 2)",
+            heading: "Chứng minh tư duy Growth Funnel định lượng thuyết phục BGK",
+            points: [
+              "Đưa đội UECOML vào Chung kết Business Case 3 (Order & Financial Management)."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/ec_r2_01.jpg", cap: "Slide 1 (Vòng 2): Business Case 02 — Team UEcomL" },
+          { src: "assets/slides/ec_r2_02.jpg", cap: "Slide 5 (Vòng 2): Validate vấn đề — Khoanh vùng nút thắt Down-Funnel" },
+          { src: "assets/slides/ec_r2_03.jpg", cap: "Slide 10 (Vòng 2): Phân tích hành vi Seller mới & Điểm gãy Activation" },
+          { src: "assets/slides/ec_r2_04.jpg", cap: "Slide 15 (Vòng 2): Đề xuất giải pháp kích hoạt đơn đầu tiên" },
+          { src: "assets/slides/ec_r2_05.jpg", cap: "Slide 20 (Vòng 2): Kế hoạch triển khai & KPI đo lường" },
+          { src: "assets/slides/ec_r2_06.jpg", cap: "Slide 23 (Vòng 2): Tổng kết tác động kinh doanh" }
         ]
       },
       {
-        badge: "03 · THỰC HIỆN (EXECUTION)",
-        heading: "Blueprint Vận hành E2E, RACI Matrix, Account Health KPIs & CS 5 Bước",
-        points: [
-          "Thiết kế <strong>SOP Vận hành E2E</strong>: Nhập kho &amp; QC (100% check lỗi, sai số kiểm kê ≤ 1%) → Phân khu Pick Zone (Fast-movers sát bàn đóng gói, buffer tồn kho 2 tuần) → Gắn barcode SKU → Fulfill → Reverse Logistics (trả hàng trong 7 ngày, hoàn tiền ≤ 5 ngày làm việc).",
-          "Xây <strong>RACI Matrix</strong> phân vai rõ giữa In-house / Outsourced 3PL / Marketplace và bộ <strong>Amazon Account Health KPIs</strong>: ODR &lt; 1%, Late Shipment Rate &lt; 4%, Pre-fulfillment Cancel &lt; 2,5%, Valid Tracking Rate ≥ 95%, OTDR ≥ 90–95%.",
-          "Chuẩn hóa <strong>Quy trình CS/CRM 5 bước</strong> (Triage → Auto-Ack &lt;2h → Giải pháp &lt;12h → Follow-up sau 1 ngày → Log VOC gửi về Ops) nhằm đáp ứng quy định refund ≤ 24h của TikTok Shop US."
-        ]
-      },
-      {
-        badge: "04 · KẾT QUẢ & BÀI HỌC (IMPACT)",
-        heading: "Giải Á quân & Chuyển hóa thành năng lực Supply Chain / Order Mgmt",
-        points: [
-          "<strong>Thành tích:</strong> Đạt giải <strong>Á quân (First Runner-Up)</strong> toàn quốc (Miền Bắc) cùng đội UECOML với bộ Proposal + Financial Model Excel + Flowchart BPMN/DFD hoàn chỉnh.",
-          "<strong>Giá trị ứng tuyển:</strong> Dù xuất phát là dự án thuần vận hành giả lập, bộ khung E2E Order Flow, Cost-to-Serve Comparison, RACI &amp; SLA Governance khớp trực diện với vai trò <em>Supply Chain Order Management</em> (HEINEKEN CSLP) và <em>Process Excellence</em>."
+        id: "r3",
+        label: "Round 3 · Order Mgmt & Financials",
+        metrics: [
+          { k: "Mục tiêu", v: "≥ $2.5M Revenue · CSAT > 85% · Net ≥ 12%" },
+          { k: "Mô hình chọn", v: "Hybrid Amazon FBA + 3PL US / Shopee SG" },
+          { k: "Account Health", v: "ODR < 1% · LSR < 4% · VTR ≥ 95%" },
+          { k: "Chung cuộc", v: "Á QUÂN (First Runner-Up)" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN (ROUND 3)",
+            heading: "Mở rộng Brand Avelin sang Mỹ & Singapore với dòng tiền âm -45 đến -60 ngày",
+            points: [
+              "Vốn lưu động $70K–$100K, trần burn rate $8K–$12K/tháng; đối mặt 3 thách thức bất ngờ: TikTok Shop US siết refund <strong>≤ 24h</strong> (phạt 2,2%), dòng tiền âm 120 ngày dù sales +30%, và đối thủ SG giao 1,8–2,2 ngày."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH (ROUND 3)",
+            heading: "So sánh định lượng Direct vs 3PL vs FBA & Unit Economics",
+            points: [
+              "<strong>Direct VN→US:</strong> $8.9–13.5, 9–16 ngày, hoàn 15–22%. <strong>3PL US:</strong> $3.8–6.2, 2–5 ngày, hoàn 5–12%. <strong>Amazon FBA:</strong> $4.6–7.9, 1–3 ngày Prime, hoàn 4–10%.",
+              "Phân rã từ AOV ($24–$42) → COGS → Fulfillment → Phí sàn → Ads (ROAS ≥ 3.5x) → Hoàn trả để tính chính xác <strong>Break-Even Point (BEP)</strong>."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN (ROUND 3)",
+            heading: "E2E Operating Model Blueprint, RACI, KPIs & CS 5 Bước",
+            points: [
+              "Xây dựng E2E Order → QC → Pick/Pack → Fulfill → Reverse Logistics (trả 7 ngày, hoàn tiền ≤ 5 ngày làm việc) kèm <strong>RACI Matrix</strong>.",
+              "Áp dụng quy trình CS 5 bước (Triage → Ack &lt;2h → Giải pháp &lt;12h → Follow-up → Log VOC) đáp ứng SLA refund ≤ 24h của TikTok Shop US."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ CHUNG CUỘC",
+            heading: "Giải Á Quân Toàn Quốc — Nền tảng cho Supply Chain & Ops",
+            points: [
+              "Đạt giải <strong>Á quân (First Runner-Up)</strong> với Proposal 20–30 trang + Workbook Financial Model + BPMN/DFD Flowchart."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/ec_r3_01.jpg", cap: "Slide 1 (Vòng 3): Business Case 3 — Order Management & Financial Management" },
+          { src: "assets/slides/ec_r3_04.jpg", cap: "Slide 13 (Vòng 3): Trần chi phí Fulfillment, Lead Time & Tỷ lệ hoàn 3 mô hình" },
+          { src: "assets/slides/ec_r3_05.jpg", cap: "Slide 15 (Vòng 3): Benchmark định lượng Direct VN→US vs 3PL US vs Amazon FBA" },
+          { src: "assets/slides/ec_r3_06.jpg", cap: "Slide 17 (Vòng 3): Operating Model Blueprint E2E, SLA & RACI Matrix" },
+          { src: "assets/slides/ec_r3_07.jpg", cap: "Slide 19 (Vòng 3): Profit, Unit Economics & Breakeven (BEP) Analysis" },
+          { src: "assets/slides/ec_r3_08.jpg", cap: "Slide 22 (Vòng 3): Regulatory Scenario — Ứng phó TikTok Shop US Refund ≤ 24h" },
+          { src: "assets/ecomedge_sop.png", cap: "Deliverable SOP: Quy trình Kho, QC, Fulfillment & CRM 5 Bước" }
         ]
       }
-    ],
-    extraHtml: `
-      <div class="case-subblock">
-        <h4>SO SÁNH ĐỊNH LƯỢNG MÔ HÌNH FULFILLMENT &amp; NGƯỠNG KPI VẬN HÀNH</h4>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th>Chỉ tiêu Benchmark</th><th>Direct VN → US</th><th>3PL US</th><th>Amazon FBA</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Fulfillment Fee</td><td>$8.9 – $13.5 / đơn</td><td><strong>$3.8 – $6.2 / đơn</strong></td><td>$4.6 – $7.9 / đơn</td></tr>
-              <tr><td>Lead Time giao hàng</td><td>9 – 16 ngày</td><td>2 – 5 ngày</td><td><strong>1 – 3 ngày (Prime)</strong></td></tr>
-              <tr><td>Tỷ lệ hoàn hàng</td><td>15% – 22%</td><td>5% – 12%</td><td><strong>4% – 10%</strong></td></tr>
-              <tr><td>Chi phí xử lý hoàn</td><td>$9 – $17 / đơn</td><td><strong>$4 – $9 / đơn</strong></td><td>$6 – $14 / đơn</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `,
-    artifacts: [
-      { src: "assets/ecomedge_cover.png", cap: "Business Case 3: Order Management & Financial Management — Mục tiêu $2.5M & Net Margin ≥12%." },
-      { src: "assets/ecomedge_ops_model.png", cap: "Trần chi phí vận hành, Lead Time & Tỷ lệ hoàn theo 3 mô hình Direct VN→US / 3PL US / FBA." },
-      { src: "assets/ecomedge_sop.png", cap: "SOP Vận hành Kho, QC, Fulfillment & Quy trình Xử lý Hoàn trả / CS." }
+    ]
+  },
+
+  invoiceflow: {
+    backTo: "projects",
+    tag: "ENTERPRISE AUTOMATION · COATS FOOTWEAR VIETNAM (08–11/2026)",
+    title: "INVOICEFLOW E2E — SAP ↔ HẢI QUAN N8N ENGINE",
+    github: "https://github.com/nicolebabyrich/invoiceflow-n8n-e2e",
+    rounds: [
+      {
+        id: "main",
+        label: "End-to-End Architecture & Verification",
+        metrics: [
+          { k: "Thời gian chạy", v: "14 giây (Tối đa 25.000 dòng SAP)" },
+          { k: "Kiểm thử tự động", v: "17 / 17 Test Cases PASS" },
+          { k: "UAT Human Parity", v: "553 / 553 dòng khớp 100% (Delta 0)" },
+          { k: "Truy vết kiểm toán", v: "*_AUDIT.xlsx kèm SHA-256 (UTC+7)" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN",
+            heading: "Đối soát thủ công 4 tệp Excel dễ sai sót & không có Audit Log",
+            points: [
+              "Bộ phận Tài chính - Kế toán phải đối chiếu thủ công <code>BaoCaoToKhai</code>, <strong>SAP HK63</strong> (10.322 dòng), <strong>PIR price</strong> (1.306 mã) và mẫu <strong>Viettel e-Invoice</strong>.",
+              "Phát sinh ngoại lệ thực tế: hóa đơn kép (<code>2300009848/9915</code>), hóa đơn lặp nhiều tờ khai, dòng <code>Qty=0</code>, lệch ngày SAP và lỗi công thức <code>/10</code> cột AA."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH",
+            heading: "BPMN AS-IS/TO-BE, API Contract & Cơ chế Fail-Closed",
+            points: [
+              "Áp dụng bộ tiêu chí <strong>PPAFR</strong> &amp; 4 heuristic của <strong>Dumas</strong> để tái thiết kế quy trình; đặc tả JSON SAP API Contract (<code>YINVLST</code>, <code>TCURR</code>).",
+              "Thiết kế chặn cứng <strong>Fail-Closed</strong>: dừng toàn bộ luồng nếu thiếu file, lệch tổng <code>&gt; ±0,03 USD</code>, phát hiện triệt tiêu (<code>absCheck</code>), thiếu PIR (<code>#N/A</code>), hoặc path traversal (<code>..</code>)."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN",
+            heading: "Workflow n8n 20 Node song song đóng gói Docker",
+            points: [
+              "Stage 1 chạy song song 2 nhánh (Hải quan &amp; Template || SAP &amp; Tỷ giá) → hội tụ tại Merge <code>08M</code> → lõi <code>09_engine.js</code>.",
+              "Tự động tách hóa đơn kép, bỏ 79 dòng <code>Qty=0</code>, giữ trạng thái <code>READY_FOR_REVIEW</code> (<code>NOT_UPLOADED_TO_VIETTEL</code>) để kế toán duyệt cuối."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ & BÀI HỌC",
+            heading: "14 giây · 17/17 Tests PASS · 553/553 dòng khớp 100%",
+            points: [
+              "Xử lý 10.322 dòng SAP → xuất 553 dòng Viettel chính xác <strong>0 USD chênh lệch</strong> với tệp kế toán thủ công.",
+              "<strong>Bài học:</strong> Với dữ liệu tài chính, <em>Fail-Closed</em> và <em>Human-in-the-Loop</em> quan trọng ngang tốc độ thực thi."
+            ]
+          }
+        ],
+        slides: [
+          { type: "svg", html: N8N_FLOW_SVG, cap: "Kiến trúc Workflow n8n 20 Node (Stage 1 Song song → Merge 08M → Fail-Closed Engine 09)" },
+          { src: "assets/01_kiem_thu_thanh_phan_17_cases.png", cap: "Kết quả bộ kiểm thử thành phần & hợp đồng dữ liệu: 17/17 PASS" },
+          { src: "assets/02_kiem_thu_e2e_human_parity.png", cap: "Kiểm thử E2E Human Parity: 553/553 dòng khớp 100% kế toán thủ công" },
+          { src: "assets/03_audit_html_e2e_20260814.png", cap: "Báo cáo Audit E2E chi tiết từng bước đối soát (delta = 0 USD)" },
+          { src: "assets/04_audit_excel_kientap_main_20260814.png", cap: "Nhật ký kiểm toán Excel tiếng Việt (*_AUDIT.xlsx) kèm mã băm SHA-256" }
+        ]
+      }
+    ]
+  },
+
+  datathon: {
+    backTo: "competitions",
+    tag: "DATATHON 2026: THE GRIDBREAKER · TEAM LEADER (TEAM 3411)",
+    title: "DATATHON 2026 — INVENTORY PARADOX & REVENUE FORECASTING",
+    github: "https://github.com/nicolebabyrich/3411_VinUni_DATATHON-2026-ROUND1",
+    rounds: [
+      {
+        id: "r1",
+        label: "Round 1 · Diagnostics & ML/DL Pipeline",
+        metrics: [
+          { k: "Vai trò", v: "Nhóm trưởng Đội 3411" },
+          { k: "Dữ liệu gộp", v: "7 bảng (Sales, Orders, Shipments, Returns...)" },
+          { k: "Phát hiện lỗi", v: "Sai công thức fill_rate gốc" },
+          { k: "Nghịch lý tồn kho", v: "Stockout 67.22% || Overstock 80%" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN",
+            heading: "Phân tích Revenue–Marketing–Inventory & Dự báo doanh thu đa mô hình",
+            points: [
+              "Tổng hợp dữ liệu đa bảng từ đơn hàng, thanh toán, giao vận, hoàn trả và web traffic để tìm nút thắt tăng trưởng và dự báo doanh thu."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH",
+            heading: "Audit chất lượng dữ liệu & Phát hiện nghịch lý tồn kho",
+            points: [
+              "Phát hiện biến <code>fill_rate</code> trong dataset gốc bị tính sai bản chất (chia theo số ngày còn hàng thay vì lượng đáp ứng / tổng nhu cầu).",
+              "Phát hiện nghịch lý tồn kho nghiêm trọng: <strong>Stockout Rate 67,22%</strong> diễn ra song song <strong>Overstock Rate 80%</strong>."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN",
+            heading: "3 Track Modeling & Validation TimeSeriesSplit 5 Folds",
+            points: [
+              "Triển khai song song: Track 1 (Correlation/VIF + Linear Regression), Track 2 (SARIMAX với ADF/KPSS & Grid-search AIC), Track 3 (XGBoost, Random Forest, LSTM, TFT + SHAP)."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ",
+            heading: "Pipeline tái lập hoàn chỉnh kèm diễn giải SHAP",
+            points: [
+              "Xuất đầy đủ đánh giá chéo TimeSeriesSplit 5 folds, biểu đồ VIF/Residual/SHAP và file dự báo submission."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/datathon_pipeline.png", cap: "Pipeline tổng hợp ETL, Feature Engineering & 3 Track Modeling — Đội 3411" }
+        ]
+      }
+    ]
+  },
+
+  ai_business: {
+    backTo: "competitions",
+    tag: "AI IN BUSINESS SEASON 3 (UEL) · TEAM LEADER (TEAM 4SIGHT)",
+    title: "AI MENTAL HEALTH COPILOT — EVENT-DRIVEN & LAMBDA ARCHITECTURE",
+    github: "",
+    rounds: [
+      {
+        id: "r1",
+        label: "Round 1 · System Architecture Design",
+        metrics: [
+          { k: "Vai trò", v: "Nhóm trưởng Đội 4Sight (04/2026)" },
+          { k: "Kiến trúc", v: "Event-Driven + Lambda (4 Tầng)" },
+          { k: "Core Stack", v: "WebSocket · Gemini API · Kafka · Vector DB" },
+          { k: "Kiểm soát an toàn", v: "Crisis Detection + Logic Gate" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN",
+            heading: "Thiết kế AI Copilot hỗ trợ sức khỏe tinh thần đảm bảo an toàn theo thời gian thực",
+            points: [
+              "Chatbot sức khỏe tinh thần thông thường thiếu khả năng ghi nhớ ngữ cảnh dài hạn và tiềm ẩn rủi ro nếu phản hồi sai trong tình huống khủng hoảng."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH",
+            heading: "Tách luồng Real-time Conversation vs Batch Risk Profiling",
+            points: [
+              "Cần đồng thời độ trễ thấp khi trò chuyện (WebSocket + Gemini API) và khả năng tổng hợp đa tín hiệu hành vi/cảm xúc theo chu kỳ."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN",
+            heading: "Kiến trúc 4 Tầng + Medallion Pipeline + Logic Gate",
+            points: [
+              "Kết hợp <strong>Apache Kafka</strong>, <strong>Medallion Pipeline</strong> (Bronze/Silver/Gold), FastText &amp; Vector DB.",
+              "Tích hợp tầng <strong>Logic Gate</strong> kích hoạt định tuyến khẩn cấp hoặc chuyển chuyên gia khi điểm rủi ro vượt ngưỡng."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ",
+            heading: "Hoàn thiện System Architecture Blueprint cho Vòng 1 AI in Business 3",
+            points: [
+              "Chứng minh năng lực thiết kế hệ thống AI kết hợp Product Safety & Governance."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/ai_in_business_arch.png", cap: "System Architecture Design: Event-Driven + Lambda + Medallion + Logic Gate (Đội 4Sight)" }
+        ]
+      }
+    ]
+  },
+
+  h4tf_s6: {
+    backTo: "competitions",
+    tag: "AIESEC IN VIETNAM · HEADING FOR THE FUTURE SEASON 6",
+    title: "H4TF E-COMMERCE S6 & CASE MASTER — 2ND PRIZE & TOP 30",
+    github: "",
+    rounds: [
+      {
+        id: "main",
+        label: "Enzyco TikTok Shop & Senka Affiliate Ops",
+        metrics: [
+          { k: "Case Master (09/2025)", v: "Giải Nhì (Top 5 Mini Case)" },
+          { k: "H4TF Season 6", v: "Top 30 Delegate (Team Leader)" },
+          { k: "Thương hiệu", v: "Enzyco (Homecare) & Senka" },
+          { k: "Kênh triển khai", v: "TikTok Shop & Nano/Micro KOL Affiliate" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN",
+            heading: "Tăng trưởng kênh TikTok Shop mùa Tết (Enzyco) & Affiliate Scale (Senka)",
+            points: [
+              "Giải quyết bài toán định vị ngành hàng Homecare xanh dịp Tết (Enzyco) và tối ưu chi phí vận hành KOL cho Senka."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH",
+            heading: "Chuyển dịch sang Nano/Micro KOL & SKU-Pushing Matrix",
+            points: [
+              "Phân tích hiệu suất chuyển đổi theo tệp khách hàng để chọn nhóm Nano/Micro KOL có tỷ lệ tương tác thực cao và phân bổ assortment hợp lý."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN",
+            heading: "Thiết kế phễu Affiliate Ops & Timeline chiến dịch Tết",
+            points: [
+              "Lên khung KPI từng tuyến KOL, lịch trình booking/livestream và chiến lược đẩy SKU chủ lực theo từng giai đoạn."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ",
+            heading: "Giải Nhì Case Master & Top 30 Delegate H4TF Season 6",
+            points: [
+              "Đạt Giải Nhì (Top 5 Mini Case Submissions) và Top 30 Delegate tại AIESEC HCMS (09/2025)."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/cert_h4tf_2nd.png", cap: "Certificate of Recognition — Giải Nhì Case Master H4TF E-Commerce Season 6 (09/2025)" }
+        ]
+      }
     ]
   }
 };
 
-const EXTRA_MODALS = {
-  h4tf_s6: {
-    tag: "AIESEC IN VIETNAM · E-COMMERCE CASE & AFFILIATE OPS",
-    title: "HEADING FOR THE FUTURE SEASON 6 & CASE MASTER — 2ND PRIZE & TOP 30",
-    body: `
-      <p><strong>Bài toán &amp; Thành tích:</strong> Đạt <strong>Giải Nhì (Top 5 Mini Case Submissions)</strong> tại <em>Case Master For Career Prep</em> (09/2025) với chiến dịch Tết cho thương hiệu <strong>Enzyco</strong> trên TikTok Shop và đạt <strong>Top 30 Delegate</strong> (Team Leader) với mô hình vận hành Affiliate cho <strong>Senka</strong>.</p>
-      <ul>
-        <li><strong>Enzyco (TikTok Shop):</strong> Xây dựng chiến lược tiếp cận ngành hàng Homecare mùa Tết, tối ưu nội dung chuyển đổi và phễu bán hàng live/short video.</li>
-        <li><strong>Senka (Affiliate Ops):</strong> Thiết kế quy trình vận hành Nano/Micro KOLs theo KPI chuyển đổi, phân bổ Product Assortment, lịch trình chiến dịch và chiến lược đẩy SKU chủ lực.</li>
-      </ul>
-      <div class="artifact-grid" style="margin-top:16px;">
-        <div class="artifact-card" onclick="openLightbox('assets/cert_h4tf_2nd.png','Chứng nhận Giải Nhì H4TF E-Commerce Season 6 (09/2025)')">
-          <img src="assets/cert_h4tf_2nd.png" alt="Certificate H4TF 2nd Prize"/>
-          <div class="artifact-caption">Certificate of Recognition — Giải Nhì (Top 5 Mini Case)</div>
-        </div>
-      </div>
-    `
-  },
-  datathon: {
-    tag: "DATATHON 2026: THE GRIDBREAKER · TEAM LEADER (TEAM 3411)",
-    title: "REVENUE–MARKETING–INVENTORY DIAGNOSTICS & ML/DL FORECASTING",
-    body: `
-      <p><strong>Vai trò:</strong> Nhóm trưởng Đội 3411 tại Vòng 1 Datathon 2026: The Gridbreaker. <a href="https://github.com/nicolebabyrich/3411_VinUni_DATATHON-2026-ROUND1" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:underline;">GitHub Repo ↗</a></p>
-      <ul>
-        <li><strong>Phát hiện lỗ hổng dữ liệu (Data Audit):</strong> Gộp 7 bảng (<code>sales, orders, order_items, payments, shipments, returns, web_traffic</code>); phát hiện sai lệch công thức <code>fill_rate</code> trong dữ liệu gốc (chia số ngày còn hàng thay vì lượng đáp ứng / nhu cầu) và lộ nghịch lý tồn kho: <strong>Stockout Rate 67,22%</strong> song song <strong>Overstock Rate 80%</strong>.</li>
-        <li><strong>3 Track Modeling &amp; Validation:</strong> Triển khai song song Correlation/VIF + Linear Regression, SARIMAX (ADF/KPSS, Grid-search AIC), và ML/Deep Learning (XGBoost, Random Forest, LSTM, TFT) với <strong>5-fold TimeSeriesSplit</strong> và diễn giải <strong>SHAP</strong>.</li>
-      </ul>
-      <div class="artifact-grid" style="margin-top:16px;">
-        <div class="artifact-card" onclick="openLightbox('assets/datathon_pipeline.png','Pipeline tổng hợp ETL, Feature Engineering & 3 Track Modeling — Đội 3411')">
-          <img src="assets/datathon_pipeline.png" alt="Datathon Pipeline"/>
-          <div class="artifact-caption">Pipeline tổng hợp ETL &amp; 3 Track Modeling (SARIMAX / XGBoost / LSTM / TFT)</div>
-        </div>
-      </div>
-    `
-  },
-  ai_business: {
-    tag: "AI IN BUSINESS SEASON 3 (UEL) · TEAM LEADER (TEAM 4SIGHT)",
-    title: "AI MENTAL HEALTH COPILOT — EVENT-DRIVEN & LAMBDA ARCHITECTURE",
-    body: `
-      <p><strong>Vai trò:</strong> Nhóm trưởng Đội 4Sight tham dự Vòng 1 cuộc thi <em>AI in Business Mùa 3</em> (Khoa HTTT — UEL, 04/2026).</p>
-      <ul>
-        <li><strong>Kiến trúc hệ thống 4 tầng:</strong> Kết hợp luồng thời gian thực và batch theo kiến trúc <strong>Event-Driven + Lambda</strong>: WebSocket API Gateway, <strong>Gemini API</strong>, <strong>Apache Kafka</strong>, Medallion Pipeline (Bronze/Silver/Gold), FastText &amp; Vector DB.</li>
-        <li><strong>An toàn &amp; Kiểm soát (Logic Gate):</strong> Tích hợp tầng phát hiện khủng hoảng (Crisis Detection) và cơ chế Logic Gate kích hoạt định tuyến khẩn cấp hoặc chuyển chuyên gia tâm lý khi vượt ngưỡng rủi ro.</li>
-      </ul>
-      <div class="artifact-grid" style="margin-top:16px;">
-        <div class="artifact-card" onclick="openLightbox('assets/ai_in_business_arch.png','Sơ đồ System Architecture Design — AI Mental Health Copilot (Đội 4Sight)')">
-          <img src="assets/ai_in_business_arch.png" alt="AI Mental Health Copilot Architecture"/>
-          <div class="artifact-caption">System Architecture Design: Event-Driven + Lambda + Logic Gate</div>
-        </div>
-      </div>
-    `
-  },
-  nckh: {
-    tag: "SCIENTIFIC RESEARCH (UEL) & SAP ACADEMIC CONFERENCE 2026",
-    title: "2 ĐỀ TÀI NCKH ƯU TIÊN PHÊ DUYỆT & CHỨNG NHẬN SAP VIỆT NAM 2026",
-    body: `
-      <ul>
-        <li><strong>Đề tài NCKH Sinh viên 2025 (Nhóm trưởng — Ưu tiên phê duyệt):</strong> <em>Phát triển hệ thống mô phỏng khách hàng ảo tích hợp học máy giám sát để dự báo hiệu quả chiến dịch trong thương mại điện tử</em> (GVHD: TS. Nguyễn Thôn Dã).</li>
-        <li><strong>Đề tài NCKH Sinh viên 2026–2027 (Thành viên — Ưu tiên phê duyệt):</strong> <em>The Sustainability Paradox of Responsible Agentic AI: A Human-in-the-Loop Perspective on Decent Work</em> (GVHD: ThS. Lâm Hồng Thanh).</li>
-        <li><strong>Hội nghị Cộng đồng Học thuật SAP Việt Nam 2026 (SAP University Alliances × UEH):</strong> Thực hành <em>Business Builders</em>, <em>SAP Analytics Cloud</em> và <em>SAP Learning Hub</em>.</li>
-      </ul>
-      <div class="artifact-grid" style="margin-top:16px;">
-        <div class="artifact-card" onclick="openLightbox('assets/cert_sap_2026.png','Chứng nhận tham dự Hội nghị Cộng đồng Học thuật SAP Việt Nam 2026 (SAP University Alliances × UEH)')">
-          <img src="assets/cert_sap_2026.png" alt="SAP Vietnam 2026 Certificate"/>
-          <div class="artifact-caption">Chứng nhận tham dự Hội nghị Cộng đồng Học thuật SAP Việt Nam 2026 (SAP University Alliances × UEH)</div>
-        </div>
-      </div>
-    `
-  }
-};
-
 const COURSEWORK = [
-  { name: "Phân tích và thiết kế HTTT (Systems Analysis & Design)", cat: "systems", label: "Systems & BA", cr: 3, s10: 9.6, s4: 4.0, grade: "A+" },
-  { name: "Hệ thống thông tin kinh doanh (Business Information Systems)", cat: "systems", label: "Systems & BA", cr: 2, s10: 9.0, s4: 4.0, grade: "A+" },
-  { name: "Phân tích dữ liệu (Data Analysis)", cat: "data", label: "Data & Quant", cr: 3, s10: 8.9, s4: 3.5, grade: "A" },
-  { name: "Công nghệ thông tin & truyền thông mới (New ICT)", cat: "systems", label: "Systems & BA", cr: 2, s10: 8.9, s4: 3.5, grade: "A" },
-  { name: "Cơ sở dữ liệu (Database)", cat: "data", label: "Data & Quant", cr: 3, s10: 8.7, s4: 3.5, grade: "A" },
-  { name: "Phương pháp nghiên cứu liên ngành (Research Methods)", cat: "data", label: "Data & Quant", cr: 2, s10: 8.7, s4: 3.5, grade: "A" },
-  { name: "Giới thiệu ngành TMĐT (Intro to E-Commerce)", cat: "business", label: "Business & Finance", cr: 2, s10: 8.7, s4: 3.5, grade: "A" },
-  { name: "Thương mại điện tử (E-Commerce)", cat: "business", label: "Business & Finance", cr: 3, s10: 8.6, s4: 3.5, grade: "A" },
-  { name: "Kế toán tài chính (Financial Accounting)", cat: "business", label: "Business & Finance", cr: 3, s10: 8.6, s4: 3.5, grade: "A" },
-  { name: "Phát triển web KD nâng cao (Adv. Business Web Dev)", cat: "systems", label: "Systems & BA", cr: 2, s10: 8.6, s4: 3.5, grade: "A" },
-  { name: "Kỹ năng lãnh đạo (Leadership)", cat: "business", label: "Business & Finance", cr: 2, s10: 8.6, s4: 3.5, grade: "A" },
-  { name: "Phát triển web kinh doanh (Business Web Dev)", cat: "systems", label: "Systems & BA", cr: 3, s10: 8.5, s4: 3.5, grade: "A" },
-  { name: "Thiết kế đồ họa & đa phương tiện", cat: "systems", label: "Systems & BA", cr: 3, s10: 8.5, s4: 3.5, grade: "A" },
-  { name: "Marketing & Quản trị học (Marketing / Management)", cat: "business", label: "Business & Finance", cr: 5, s10: 8.3, s4: 3.5, grade: "A" },
-  { name: "Kỹ thuật lập trình (Programming Techniques)", cat: "data", label: "Data & Quant", cr: 3, s10: 8.2, s4: 3.5, grade: "A" },
-  { name: "Chuyển đổi số trong kinh doanh (Digital Transformation)", cat: "systems", label: "Systems & BA", cr: 3, s10: 8.2, s4: 3.5, grade: "A" },
-  { name: "Toán kinh tế (Mathematics for Economics)", cat: "data", label: "Data & Quant", cr: 3, s10: 8.1, s4: 3.5, grade: "A" },
-  { name: "Thống kê trong kinh doanh (Business Statistics)", cat: "data", label: "Data & Quant", cr: 3, s10: 8.0, s4: 3.5, grade: "A" },
+  { name: "Systems Analysis & Design (Phân tích & TK HTTT)", cat: "systems", s10: 9.6, grade: "A+" },
+  { name: "Business Information Systems (HTTT Kinh doanh)", cat: "systems", s10: 9.0, grade: "A+" },
+  { name: "Data Analysis (Phân tích dữ liệu)", cat: "data", s10: 8.9, grade: "A" },
+  { name: "New ICT (CNTT & Truyền thông mới)", cat: "systems", s10: 8.9, grade: "A" },
+  { name: "Database (Cơ sở dữ liệu)", cat: "data", s10: 8.7, grade: "A" },
+  { name: "Interdisciplinary Research Methods", cat: "data", s10: 8.7, grade: "A" },
+  { name: "Introduction to E-Commerce", cat: "business", s10: 8.7, grade: "A" },
+  { name: "E-Commerce (Thương mại điện tử)", cat: "business", s10: 8.6, grade: "A" },
+  { name: "Financial Accounting (Kế toán tài chính)", cat: "business", s10: 8.6, grade: "A" },
+  { name: "Adv. Business Website Development", cat: "systems", s10: 8.6, grade: "A" },
+  { name: "Leadership (Kỹ năng lãnh đạo)", cat: "business", s10: 8.6, grade: "A" },
+  { name: "Business Website Development", cat: "systems", s10: 8.5, grade: "A" },
+  { name: "Graphic & Multimedia Design", cat: "systems", s10: 8.5, grade: "A" },
+  { name: "Marketing & Principles of Management", cat: "business", s10: 8.3, grade: "A" },
+  { name: "Programming Techniques", cat: "data", s10: 8.2, grade: "A" },
+  { name: "Digital Transformation in Business", cat: "systems", s10: 8.2, grade: "A" },
+  { name: "Mathematics for Economics", cat: "data", s10: 8.1, grade: "A" },
+  { name: "Business Statistics (Thống kê KD)", cat: "data", s10: 8.0, grade: "A" }
 ];
 
-// DOM helpers
-const caseDetailPanel = document.getElementById("caseDetailPanel");
-const extraModal = document.getElementById("extraModal");
-const modalBody = document.getElementById("modalBody");
+// State for dual carousel inside active case view
+let state = {
+  caseId: null,
+  roundIdx: 0,
+  stepIdx: 0,
+  slideIdx: 0
+};
+
+const views = {
+  home: document.getElementById("view-home"),
+  competitions: document.getElementById("view-competitions"),
+  projects: document.getElementById("view-projects"),
+  me: document.getElementById("view-me"),
+  case: document.getElementById("view-case")
+};
+
+const caseRoot = document.getElementById("caseRoot");
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const lightboxCaption = document.getElementById("lightboxCaption");
@@ -361,163 +639,255 @@ function openLightbox(src, cap) {
   lightboxCaption.textContent = cap || "";
   lightbox.classList.remove("hidden");
 }
-window.openLightbox = openLightbox;
 
 function closeLightbox() {
   lightbox.classList.add("hidden");
   lightboxImg.src = "";
 }
 
-function openCaseStudy(key, scroll = true) {
-  const c = CASE_STUDIES[key];
+function setActiveNav(route) {
+  document.querySelectorAll(".main-nav a").forEach(a => {
+    a.classList.toggle("active", a.dataset.route === route);
+  });
+}
+
+function showView(name) {
+  Object.entries(views).forEach(([k, el]) => {
+    el.classList.toggle("hidden", k !== name);
+  });
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function renderCase() {
+  const c = CASES[state.caseId];
   if (!c) return;
-
-  const metaHtml = c.meta.map(m => `
-    <div class="meta-pill">
-      <div class="meta-pill-label">${m.label}</div>
-      <div class="meta-pill-val">${m.val}</div>
-    </div>
-  `).join("");
-
-  const stagesHtml = c.stages.map(s => `
-    <div class="stage-card">
-      <div class="stage-badge">${s.badge}</div>
-      <h4>${s.heading}</h4>
-      <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
-    </div>
-  `).join("");
-
-  const artifactsHtml = c.artifacts.map(a => `
-    <div class="artifact-card" data-lb-src="${a.src}" data-lb-cap="${a.cap}">
-      <img src="${a.src}" alt="${a.cap}" loading="lazy" />
-      <div class="artifact-caption">${a.cap} (Click để phóng to)</div>
-    </div>
-  `).join("");
+  const round = c.rounds[state.roundIdx] || c.rounds[0];
+  const step = round.steps[state.stepIdx] || round.steps[0];
+  const slide = round.slides[state.slideIdx] || round.slides[0];
 
   const ghBtn = c.github
     ? `<a href="${c.github}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">GITHUB REPO ↗</a>`
     : "";
 
-  caseDetailPanel.innerHTML = `
-    <div class="case-detail-top">
+  const roundTabsHtml = c.rounds.length > 1
+    ? `<div class="round-tabs">
+        ${c.rounds.map((r, idx) => `
+          <button class="round-tab ${idx === state.roundIdx ? "active" : ""}" data-round="${idx}">
+            ${r.label}
+          </button>
+        `).join("")}
+      </div>`
+    : "";
+
+  const stepPillsHtml = round.steps.map((s, idx) => {
+    const shortLabels = ["01 Bài toán", "02 Phân tích", "03 Thực hiện", "04 Kết quả"];
+    return `<button class="step-pill ${idx === state.stepIdx ? "active" : ""}" data-step="${idx}">${shortLabels[idx] || `0${idx+1}`}</button>`;
+  }).join("");
+
+  const metricsHtml = round.metrics.map(m => `
+    <div class="rm-chip">
+      <div class="rm-label">${m.k}</div>
+      <div class="rm-val">${m.v}</div>
+    </div>
+  `).join("");
+
+  const mainVisualHtml = slide.type === "svg"
+    ? slide.html
+    : `<img src="${slide.src}" alt="${slide.cap}" id="activeSlideImg" />`;
+
+  const thumbsHtml = round.slides.map((sl, idx) => {
+    const inner = sl.type === "svg"
+      ? `<div class="deck-thumb-svg" style="width:100%;height:100%;">FLOW SVG</div>`
+      : `<img src="${sl.src}" alt="Thumb ${idx + 1}" loading="lazy" />`;
+    return `<button class="deck-thumb ${idx === state.slideIdx ? "active" : ""}" data-slide="${idx}" aria-label="Slide ${idx + 1}">${inner}</button>`;
+  }).join("");
+
+  caseRoot.innerHTML = `
+    <div class="case-topbar">
       <div>
-        <div class="section-tag">${c.tag}</div>
-        <h3 class="case-detail-title">${c.title}</h3>
+        <button class="btn btn-outline-light btn-sm" id="backBtn" style="margin-bottom:10px;">← BACK TO ${c.backTo.toUpperCase()}</button>
+        <div class="section-tag" style="display:block;">${c.tag}</div>
+        <h1 class="case-header-title">${c.title}</h1>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${ghBtn}
-        <button class="btn btn-light btn-sm" id="closeCaseBtn">ĐÓNG ✕</button>
-      </div>
+      <div>${ghBtn}</div>
     </div>
-    <div class="case-meta-grid">${metaHtml}</div>
-    <div class="stages-grid">${stagesHtml}</div>
-    ${c.extraHtml || ""}
-    <div class="case-subblock">
-      <h4>MINH CHỨNG &amp; BIỂU ĐỒ THỰC TẾ (CLICK ĐỂ XEM RÕ)</h4>
-      <div class="artifact-grid">${artifactsHtml}</div>
+
+    ${roundTabsHtml}
+
+    <div class="dual-carousel-layout">
+      <!-- LEFT CAROUSEL: 4-STEP STORY -->
+      <div class="story-panel">
+        <div class="story-steps-nav">${stepPillsHtml}</div>
+        <div class="story-slide-box">
+          <div>
+            <div class="story-badge">${step.badge}</div>
+            <h2 class="story-heading">${step.heading}</h2>
+            <ul class="story-list">${step.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <div class="story-controls">
+            <button class="btn btn-outline-light btn-sm" id="prevStepBtn">← TRƯỚC</button>
+            <span class="story-counter">${state.stepIdx + 1} / ${round.steps.length}</span>
+            <button class="btn btn-light btn-sm" id="nextStepBtn">TIẾP →</button>
+          </div>
+        </div>
+        <div class="round-metrics-strip">${metricsHtml}</div>
+      </div>
+
+      <!-- RIGHT CAROUSEL: SLIDE DECK / POWER BI / VISUAL ARTIFACTS -->
+      <div class="deck-panel">
+        <div class="deck-viewport">
+          ${mainVisualHtml}
+          <button class="deck-arrow prev" id="prevSlideBtn" aria-label="Previous slide">‹</button>
+          <button class="deck-arrow next" id="nextSlideBtn" aria-label="Next slide">›</button>
+        </div>
+        <div class="deck-caption-bar">
+          <span>${slide.cap}</span>
+          <span class="deck-counter">SLIDE ${state.slideIdx + 1} / ${round.slides.length}</span>
+        </div>
+        <div class="deck-thumbs">${thumbsHtml}</div>
+      </div>
     </div>
   `;
 
-  caseDetailPanel.classList.remove("hidden");
-  document.getElementById("closeCaseBtn").addEventListener("click", () => {
-    caseDetailPanel.classList.add("hidden");
-    history.replaceState(null, "", "#case-studies");
+  // Bind controls
+  document.getElementById("backBtn").addEventListener("click", () => {
+    window.location.hash = `#${c.backTo}`;
   });
 
-  caseDetailPanel.querySelectorAll(".artifact-card").forEach(card => {
-    card.addEventListener("click", () => openLightbox(card.dataset.lbSrc, card.dataset.lbCap));
+  caseRoot.querySelectorAll(".round-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.roundIdx = Number(btn.dataset.round);
+      state.stepIdx = 0;
+      state.slideIdx = 0;
+      const rId = CASES[state.caseId].rounds[state.roundIdx].id;
+      history.replaceState(null, "", `#case/${state.caseId}/${rId}`);
+      renderCase();
+    });
   });
 
-  if (window.location.hash !== `#case/${key}`) {
-    history.replaceState(null, "", `#case/${key}`);
+  caseRoot.querySelectorAll(".step-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.stepIdx = Number(btn.dataset.step);
+      renderCase();
+    });
+  });
+
+  document.getElementById("prevStepBtn").addEventListener("click", () => {
+    state.stepIdx = (state.stepIdx - 1 + round.steps.length) % round.steps.length;
+    renderCase();
+  });
+
+  document.getElementById("nextStepBtn").addEventListener("click", () => {
+    state.stepIdx = (state.stepIdx + 1) % round.steps.length;
+    renderCase();
+  });
+
+  document.getElementById("prevSlideBtn").addEventListener("click", () => {
+    state.slideIdx = (state.slideIdx - 1 + round.slides.length) % round.slides.length;
+    renderCase();
+  });
+
+  document.getElementById("nextSlideBtn").addEventListener("click", () => {
+    state.slideIdx = (state.slideIdx + 1) % round.slides.length;
+    renderCase();
+  });
+
+  caseRoot.querySelectorAll(".deck-thumb").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.slideIdx = Number(btn.dataset.slide);
+      renderCase();
+    });
+  });
+
+  const activeImg = document.getElementById("activeSlideImg");
+  if (activeImg) {
+    activeImg.addEventListener("click", () => openLightbox(slide.src, slide.cap));
   }
-  if (scroll) {
-    caseDetailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 }
 
-function openExtraModal(key) {
-  const m = EXTRA_MODALS[key];
-  if (!m) return;
-  modalBody.innerHTML = `
-    <div class="section-tag">${m.tag}</div>
-    <h3 class="case-detail-title" style="margin-bottom:14px;">${m.title}</h3>
-    <div style="color:#a8b0bc;font-size:14.5px;display:grid;gap:10px;">${m.body}</div>
-  `;
-  extraModal.classList.remove("hidden");
-}
-
-function closeExtraModal() {
-  extraModal.classList.add("hidden");
-}
-
-// Render coursework table
-function renderGrades(cat = "all") {
-  const tbody = document.getElementById("gradeTableBody");
-  const rows = COURSEWORK
-    .filter(r => cat === "all" || r.cat === cat)
+function renderGradeChips(cat = "all") {
+  const grid = document.getElementById("gradeChipsGrid");
+  const items = COURSEWORK
+    .filter(c => cat === "all" || c.cat === cat)
     .sort((a, b) => b.s10 - a.s10);
-
-  tbody.innerHTML = rows.map(r => `
-    <tr>
-      <td><strong>${r.name}</strong></td>
-      <td>${r.label}</td>
-      <td>${r.cr}</td>
-      <td><strong>${r.s10.toFixed(1)}</strong></td>
-      <td>${r.s4.toFixed(1)}</td>
-      <td><span class="grade-badge">${r.grade}</span></td>
-    </tr>
+  grid.innerHTML = items.map(c => `
+    <div class="grade-chip">
+      <span class="grade-chip-name">${c.name}</span>
+      <span class="grade-chip-score">${c.s10.toFixed(1)} · ${c.grade}</span>
+    </div>
   `).join("");
 }
 
-// Event bindings
-document.querySelectorAll(".open-case-btn").forEach(btn => {
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    openCaseStudy(btn.dataset.case);
-  });
-});
-
-document.querySelectorAll(".case-index-item").forEach(item => {
-  item.addEventListener("click", () => openCaseStudy(item.dataset.case));
-});
-
-document.querySelectorAll(".gallery-card").forEach(card => {
-  const trigger = () => {
-    if (card.dataset.modalType === "case") {
-      openCaseStudy(card.dataset.target);
-    } else {
-      openExtraModal(card.dataset.target);
+function navigateFromHash() {
+  const raw = (window.location.hash || "#home").replace(/^#/, "");
+  if (raw.startsWith("case/")) {
+    const parts = raw.split("/");
+    const cid = parts[1];
+    const rid = parts[2];
+    if (CASES[cid]) {
+      state.caseId = cid;
+      state.stepIdx = 0;
+      state.slideIdx = 0;
+      const rIdx = rid ? CASES[cid].rounds.findIndex(r => r.id === rid) : 0;
+      state.roundIdx = rIdx >= 0 ? rIdx : 0;
+      setActiveNav(CASES[cid].backTo);
+      showView("case");
+      renderCase();
+      return;
     }
+  }
+  const route = views[raw] ? raw : "home";
+  setActiveNav(route);
+  showView(route);
+}
+
+// Click bindings for case cards
+document.querySelectorAll("[data-open-case]").forEach(el => {
+  const go = () => {
+    const cid = el.dataset.openCase;
+    const rid = el.dataset.openRound;
+    window.location.hash = rid ? `#case/${cid}/${rid}` : `#case/${cid}`;
   };
-  card.addEventListener("click", trigger);
-  card.addEventListener("keydown", (e) => {
+  el.addEventListener("click", go);
+  el.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      trigger();
+      go();
     }
   });
 });
 
+// Grade filter pills
 document.getElementById("gradeFilters").addEventListener("click", (e) => {
   const btn = e.target.closest(".pill");
   if (!btn) return;
   document.querySelectorAll("#gradeFilters .pill").forEach(p => p.classList.remove("active"));
   btn.classList.add("active");
-  renderGrades(btn.dataset.cat);
+  renderGradeChips(btn.dataset.cat);
 });
 
-document.getElementById("modalClose").addEventListener("click", closeExtraModal);
-document.getElementById("modalBackdrop").addEventListener("click", closeExtraModal);
+// Back to top inside current active page
+document.getElementById("backToTop").addEventListener("click", (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Lightbox & keyboard
 document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) closeLightbox();
 });
-
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeLightbox();
-    closeExtraModal();
+  if (e.key === "Escape") closeLightbox();
+  if (!views.case.classList.contains("hidden") && state.caseId && lightbox.classList.contains("hidden")) {
+    const round = CASES[state.caseId].rounds[state.roundIdx];
+    if (e.key === "ArrowRight") {
+      state.slideIdx = (state.slideIdx + 1) % round.slides.length;
+      renderCase();
+    } else if (e.key === "ArrowLeft") {
+      state.slideIdx = (state.slideIdx - 1 + round.slides.length) % round.slides.length;
+      renderCase();
+    }
   }
 });
 
@@ -527,9 +897,8 @@ const mainNav = document.getElementById("mainNav");
 navToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
 mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mainNav.classList.remove("open")));
 
+window.addEventListener("hashchange", navigateFromHash);
+
 // Init
-renderGrades("all");
-if (window.location.hash.startsWith("#case/")) {
-  const k = window.location.hash.replace("#case/", "");
-  if (CASE_STUDIES[k]) openCaseStudy(k, false);
-}
+renderGradeChips("all");
+navigateFromHash();

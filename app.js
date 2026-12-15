@@ -94,11 +94,13 @@ const CASES = {
           }
         ],
         slides: [
-          { src: "assets/slides/dz_r2_09.jpg", cap: "Slide 9 (Round 2): Campaign Quality Matrix & Power BI Dashboard (Campaign 8300 vs 10637)" },
+          { src: "assets/slides/dz_pbi_01_overview.png", cap: "Power BI (1/5 — Overview): 33,659 Total NPUs · 76.98% Retention · 23.00% Deal Hunter · Avg Discount 28,419₫" },
+          { src: "assets/slides/dz_pbi_02_npu_quality.png", cap: "Power BI (2/5 — NPU Quality): 25,911 Retained NPUs · 61.55% No-Promo vs 38.45% Promo · Activation Velocity" },
+          { src: "assets/slides/dz_pbi_03_behaviour.png", cap: "Power BI (3/5 — Behaviour): Intraday Transaction & Behavioral Hotspot Heatmap (Day of Week × Hour)" },
+          { src: "assets/slides/dz_pbi_04_cohort.png", cap: "Power BI (4/5 — Cohort): NPU Conversion Funnel (33,659 → 25,911 Retained → D7/D14/D30) & Cross-sell Flow Matrix" },
+          { src: "assets/slides/dz_pbi_05_campaign.png", cap: "Power BI (5/5 — Campaign): Top 5 Campaigns, Merchant Quality vs Volume Matrix & Promotion Dependency" },
+          { src: "assets/slides/dz_r2_09.jpg", cap: "Slide 9 (Round 2): Campaign Quality Matrix — Đối chiếu định lượng Campaign 8300 vs 10637" },
           { src: "assets/slides/dz_r2_10.jpg", cap: "Slide 10 (Round 2): Business Decision — Trạm Tài chính Cá nhân (Financial Services Hub)" },
-          { src: "assets/slides/dz_r2_04.jpg", cap: "Slide 4 (Round 2): Overview Dashboard — NPUs by Month, Category & Avg Discount Overtime" },
-          { src: "assets/slides/dz_r2_05.jpg", cap: "Slide 5 (Round 2): NPU Quality — Activation Velocity & Repeat Non-Promo Rate (78.13%)" },
-          { src: "assets/slides/dz_r2_07.jpg", cap: "Slide 7 (Round 2): Cohort Funnel & Cross-Sell Behavioral Flow Matrix" },
           { src: "assets/campaign_quality_vs_cost.png", cap: "Python EDA Plot: 4 Campaign Archetypes (Organic Multiplier vs Subsidy Trap)" },
           { src: "assets/ecosystem_behavioral_flow.png", cap: "Python EDA Plot: Ecosystem Behavioral Flow Heatmap" }
         ]

@@ -965,10 +965,15 @@ a {
 
 .footer-inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 18px;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.footer-left {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .footer-title {
@@ -982,9 +987,11 @@ a {
 .footer-contacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px 10px;
+  margin-top: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
+  line-height: 1.5;
   color: var(--bg-ice);
 }
 
@@ -993,6 +1000,7 @@ a {
 }
 
 .footer-right {
+  flex-shrink: 0;
   text-align: right;
 }
 
@@ -1084,6 +1092,11 @@ a {
 
   .main-nav.open {
     display: flex;
+  }
+
+  .footer-inner {
+    flex-wrap: wrap;
+    align-items: flex-start;
   }
 
   .footer-right {

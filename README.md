@@ -1,7 +1,7 @@
 # Nguyen Thi Kim Oanh — Data Analytics, Causal AI & Automation Portfolio
 
 Live Portfolio: **https://nicolebabyrich.github.io**  
-E-Commerce / Management Information Systems Student — University of Economics and Law (VNU-HCM) · GPA **3.32 / 4.0 (8.12 / 10.0)**
+E-Commerce / Management Information Systems Student — University of Economics and Law (VNU-HCM) · GPA **3.33 / 4.0 (8.15 / 10.0 · 106 credits)**
 
 ---
 
@@ -25,5 +25,6 @@ E-Commerce / Management Information Systems Student — University of Economics 
 ---
 
 ## Contact
+- **LinkedIn**: [nguyen-oanh-uelvnuhcm](https://www.linkedin.com/in/nguyen-oanh-uelvnuhcm/)
 - **GitHub**: [@nicolebabyrich](https://github.com/nicolebabyrich)
 - **Email**: `oanhntkk24411@st.uel.edu.vn`

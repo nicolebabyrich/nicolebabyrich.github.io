@@ -14,6 +14,7 @@ E-Commerce / Management Information Systems Student — University of Economics 
 | **VH0 AI Operations Automation** *(Tây Nguyên Food)* | 8 n8n Multi-Agent workflows · 243 nodes · 43/43 JS verified · Google Sheets ERP (23 tabs) & HITL QA/QC Governance | [vh0-ai-ops-n8n-automation](https://github.com/nicolebabyrich/vh0-ai-ops-n8n-automation) |
 | **EcomEdge Cross-Border Operations** *(H4TF Case)* | Cross-Border E-Commerce Operating Model (SG & US) · BPMN · RACI Matrix · Cash Conversion Cycle & Financial KPIs (Net Margin 12.67%) | [ecomedge-crossborder-ops](https://github.com/nicolebabyrich/ecomedge-crossborder-ops) |
 | **VinUni Datathon 2026** *(Team 3411)* | Multi-table Revenue–Marketing–Inventory Analytics (7 datasets) · 8-page Power BI Executive Dashboard & Multi-model Forecasting | [3411_VinUni_DATATHON-2026-ROUND1](https://github.com/nicolebabyrich/3411_VinUni_DATATHON-2026-ROUND1) |
+| **Advanced Web Dev — ẨN Board Game Platform** *(Group 04 · 8.6 A)* | Full-stack Angular 18 + Node.js/Express (75 APIs) + MongoDB (14 Collections) · BPMN/ERD · 74 UAT Cases across 10 Modules | [an-boardgame-web2](https://github.com/nicolebabyrich/an-boardgame-web2) |
 
 ---
 

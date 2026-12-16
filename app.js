@@ -674,6 +674,69 @@ const CASES = {
         ]
       }
     ]
+  },
+
+  anweb: {
+    backTo: "projects",
+    tag: "ADVANCED BUSINESS WEBSITE DEVELOPMENT (8.6 A) · GROUP 04",
+    title: "ẨN: MẬT ÁN LỆ CHI VIÊN — FULL-STACK E-COMMERCE PLATFORM",
+    github: "https://github.com/nicolebabyrich/an-boardgame-web2",
+    rounds: [
+      {
+        id: "main",
+        label: "Full-Stack Product, System Design & 74 UAT Cases",
+        metrics: [
+          { k: "Kiến trúc", v: "Angular 18 + Node/Express + MongoDB" },
+          { k: "Backend & DB", v: "75 API Endpoints · 14 Collections" },
+          { k: "System Design", v: "BPMN · Use Case · DFD L0/L1 · ERD" },
+          { k: "Kiểm thử UAT", v: "74 Test Cases trên 10 Phân hệ" }
+        ],
+        steps: [
+          {
+            badge: "01 · BÀI TOÁN",
+            heading: "Xây dựng nền tảng TMĐT chuyên biệt cho Boardgame trinh thám lịch sử",
+            points: [
+              "Khác với trang bán hàng thông thường, sản phẩm <em>“ẨN: Mật Án Lệ Chi Viên”</em> cần dẫn dắt người dùng theo mạch cốt truyện tương tác (Phòng án 3D, 5 hồ sơ nhân vật, Tàng thư vật phẩm) trước khi ra quyết định mua.",
+              "Định hướng sản phẩm dựa trên nghiên cứu thị trường: quy mô board game toàn cầu <strong>$15,83B (2025) → $39,34B (2034, CAGR 10,7%)</strong> và TMĐT Việt Nam <strong>16,2 tỷ VNĐ (+17,98% QoQ)</strong>."
+            ]
+          },
+          {
+            badge: "02 · PHÂN TÍCH",
+            heading: "Phân tích nghiệp vụ (BPMN, Use Case, DFD, ERD) & Quy tắc bảo mật",
+            points: [
+              "Chuẩn hóa hệ thống bằng <strong>BPMN tổng thể</strong>, <strong>Use Case</strong>, <strong>DFD (Context / Level 0 / Level 1)</strong> và <strong>ERD 14 bảng MongoDB</strong> (<code>orders</code>, <code>products</code>, <code>inventory_transactions</code>, <code>return_requests</code>, <code>invoices</code>, <code>advisor_tickets</code>…).",
+              "Thiết kế Business Rules chặt chẽ: Guest Checkout kèm <strong>OTP 6 chữ số (hạn 15 phút)</strong>, khóa tra cứu đơn khi sai SĐT (HTTP <code>403</code>), bắt buộc ảnh minh chứng đổi trả, và băm SHA-256 + JWT."
+            ]
+          },
+          {
+            badge: "03 · THỰC HIỆN",
+            heading: "Triển khai MEAN Full-Stack (75 APIs) & Tích hợp Trợ lý AI",
+            points: [
+              "Xây dựng SPA bằng <strong>Angular 18 + TypeScript + RxJS</strong> tích hợp xoay mô hình 3D <code>.glb</code> (<code>@google/model-viewer</code>), giỏ hàng nổi, sổ địa chỉ cache và voucher.",
+              "Backend <strong>Node.js / Express (75 endpoints)</strong> kết nối MongoDB <code>AnBoardGameData</code>, trợ lý AI <strong>“Thư Đồng”</strong> (lọc cảm xúc/ngôn từ vi phạm, giới hạn 700 ký tự), và cổng Admin WMS."
+            ]
+          },
+          {
+            badge: "04 · KẾT QUẢ",
+            heading: "Kiểm thử 74 Test Cases (10 Phân hệ) & Sẵn sàng Deploy Vercel",
+            points: [
+              "Hoàn thiện bộ kiểm thử chức năng, biên lỗi (<code>400/401/403/404</code>) và bảo mật (<code>adminAuthGuard</code>, che <code>passwordHash</code>) với <strong>74 kịch bản UAT</strong> trên 10 phân hệ; đạt điểm môn học <strong>8.6/10 (A)</strong>.",
+              "Đóng gói đầy đủ script khôi phục 14 collections JSON (<code>restore-database.js</code>) và cấu hình triển khai chuẩn Vercel SPA."
+            ]
+          }
+        ],
+        slides: [
+          { src: "assets/slides/web2_01.jpg", cap: "Slide 01 — Đồ án Web Kinh doanh Nâng cao: ẨN Boardgame (Nhóm 04)" },
+          { src: "assets/slides/web2_02.jpg", cap: "Slide 05 — Định vị Thương hiệu 'ẨN' & Sản phẩm Cốt lõi" },
+          { src: "assets/slides/web2_03.jpg", cap: "Slide 09 — Nghiên cứu Thị trường Boardgame Toàn cầu ($15.83B) & VN (16.2 tỷ VNĐ)" },
+          { src: "assets/slides/web2_04.jpg", cap: "Slide 14 — Mô hình hóa Quy trình Nghiệp vụ BPMN Tổng thể" },
+          { src: "assets/slides/web2_05.jpg", cap: "Slide 15 — Sơ đồ Use Case Tổng thể Hệ thống" },
+          { src: "assets/slides/web2_06.jpg", cap: "Slide 24 — Sơ đồ Thực thể Kết hợp ERD (14 MongoDB Collections)" },
+          { src: "assets/slides/web2_07.jpg", cap: "Slide 29 — Kiểm thử giao diện & Luồng Module 4–8 (Giỏ hàng, Voucher, Đơn hàng, AI Thư Đồng)" },
+          { src: "assets/slides/web2_08.jpg", cap: "Slide 27 — Danh mục 10 Phân hệ Kiểm thử UAT (74 Test Cases)" }
+        ]
+      }
+    ]
   }
 };
 

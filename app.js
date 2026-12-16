@@ -680,7 +680,7 @@ const CASES = {
     backTo: "projects",
     tag: "ADVANCED BUSINESS WEBSITE DEVELOPMENT (8.6 A) · GROUP 04",
     title: "ẨN: MẬT ÁN LỆ CHI VIÊN — FULL-STACK E-COMMERCE PLATFORM",
-    github: "https://github.com/nicolebabyrich/an-boardgame-web2",
+    github: "https://github.com/nicolebabyrich/advanced-web-dev-an-boardgame",
     rounds: [
       {
         id: "main",

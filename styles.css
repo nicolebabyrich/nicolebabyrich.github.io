@@ -693,6 +693,13 @@ a {
   cursor: zoom-in;
 }
 
+.case-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 .deck-svg-wrap {
   width: 100%;
   height: 100%;
@@ -703,9 +710,69 @@ a {
   padding: 12px;
 }
 
+.deck-iframe-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0b0f19;
+}
+
+.deck-iframe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #0e1117;
+  border-bottom: 1px solid var(--hairline);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--text-silver);
+  flex-shrink: 0;
+}
+
+.deck-iframe-dots {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.deck-iframe-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.deck-iframe-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.deck-iframe-open {
+  color: var(--bg-ice);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.deck-iframe-open:hover {
+  text-decoration: underline;
+}
+
+.deck-iframe-frame {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  background: #ffffff;
+}
+
 .deck-arrow {
   position: absolute;
   top: 50%;
+  z-index: 5;
   transform: translateY(-50%);
   width: 38px;
   height: 38px;

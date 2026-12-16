@@ -680,6 +680,7 @@ const CASES = {
     backTo: "projects",
     tag: "ADVANCED BUSINESS WEBSITE DEVELOPMENT (8.6 A) · GROUP 04",
     title: "ẨN: MẬT ÁN LỆ CHI VIÊN — FULL-STACK E-COMMERCE PLATFORM",
+    liveUrl: "https://an-boardgame.vercel.app/",
     github: "https://github.com/nicolebabyrich/advanced-web-dev-an-boardgame",
     rounds: [
       {
@@ -718,14 +719,15 @@ const CASES = {
           },
           {
             badge: "04 · KẾT QUẢ",
-            heading: "Kiểm thử 74 Test Cases (10 Phân hệ) & Sẵn sàng Deploy Vercel",
+            heading: "Kiểm thử 74 Test Cases (10 Phân hệ) & Deploy Live trên Vercel",
             points: [
               "Hoàn thiện bộ kiểm thử chức năng, biên lỗi (<code>400/401/403/404</code>) và bảo mật (<code>adminAuthGuard</code>, che <code>passwordHash</code>) với <strong>74 kịch bản UAT</strong> trên 10 phân hệ; đạt điểm môn học <strong>8.6/10 (A)</strong>.",
-              "Đóng gói đầy đủ script khôi phục 14 collections JSON (<code>restore-database.js</code>) và cấu hình triển khai chuẩn Vercel SPA."
+              "Triển khai production SPA trực tiếp tại <a href=\"https://an-boardgame.vercel.app/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#93c5fd;text-decoration:underline;\">an-boardgame.vercel.app</a> kèm script khôi phục 14 collections JSON (<code>restore-database.js</code>)."
             ]
           }
         ],
         slides: [
+          { type: "iframe", url: "https://an-boardgame.vercel.app/", cap: "Live Website (Vercel): ẨN Board Game Full-Stack Platform — tương tác trực tiếp hoặc bấm Mở toàn màn hình" },
           { src: "assets/slides/web2_01.jpg", cap: "Slide 01 — Đồ án Web Kinh doanh Nâng cao: ẨN Boardgame (Nhóm 04)" },
           { src: "assets/slides/web2_02.jpg", cap: "Slide 05 — Định vị Thương hiệu 'ẨN' & Sản phẩm Cốt lõi" },
           { src: "assets/slides/web2_03.jpg", cap: "Slide 09 — Nghiên cứu Thị trường Boardgame Toàn cầu ($15.83B) & VN (16.2 tỷ VNĐ)" },
@@ -812,6 +814,10 @@ function renderCase() {
   const step = round.steps[state.stepIdx] || round.steps[0];
   const slide = round.slides[state.slideIdx] || round.slides[0];
 
+  const liveBtn = c.liveUrl
+    ? `<a href="${c.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">LIVE WEBSITE ↗</a>`
+    : "";
+
   const ghBtn = c.github
     ? `<a href="${c.github}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">GITHUB REPO ↗</a>`
     : "";
@@ -840,12 +846,23 @@ function renderCase() {
 
   const mainVisualHtml = slide.type === "svg"
     ? slide.html
-    : `<img src="${slide.src}" alt="${slide.cap}" id="activeSlideImg" />`;
+    : slide.type === "iframe"
+      ? `<div class="deck-iframe-wrap">
+           <div class="deck-iframe-bar">
+             <span class="deck-iframe-dots"><span></span><span></span><span></span></span>
+             <span class="deck-iframe-url">${slide.url}</span>
+             <a href="${slide.url}" target="_blank" rel="noopener noreferrer" class="deck-iframe-open">MỞ TOÀN MÀN HÌNH ↗</a>
+           </div>
+           <iframe src="${slide.url}" title="${slide.cap}" class="deck-iframe-frame" loading="lazy"></iframe>
+         </div>`
+      : `<img src="${slide.src}" alt="${slide.cap}" id="activeSlideImg" />`;
 
   const thumbsHtml = round.slides.map((sl, idx) => {
     const inner = sl.type === "svg"
       ? `<div class="deck-thumb-svg" style="width:100%;height:100%;">FLOW SVG</div>`
-      : `<img src="${sl.src}" alt="Thumb ${idx + 1}" loading="lazy" />`;
+      : sl.type === "iframe"
+        ? `<div class="deck-thumb-svg" style="width:100%;height:100%;">LIVE WEB</div>`
+        : `<img src="${sl.src}" alt="Thumb ${idx + 1}" loading="lazy" />`;
     return `<button class="deck-thumb ${idx === state.slideIdx ? "active" : ""}" data-slide="${idx}" aria-label="Slide ${idx + 1}">${inner}</button>`;
   }).join("");
 
@@ -856,7 +873,7 @@ function renderCase() {
         <div class="section-tag" style="display:block;">${c.tag}</div>
         <h1 class="case-header-title">${c.title}</h1>
       </div>
-      <div>${ghBtn}</div>
+      <div class="case-top-actions">${liveBtn}${ghBtn}</div>
     </div>
 
     ${roundTabsHtml}

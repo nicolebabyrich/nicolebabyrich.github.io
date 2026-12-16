@@ -2,7 +2,7 @@
   --bg-dark: #06070a;
   --bg-elevated: #0e1117;
   --bg-card: #12161f;
-  --bg-ice: #d3e3fd;
+  --bg-ice: #cadcfa;
   --text-white: #ffffff;
   --text-silver: #a8b0bc;
   --text-dark: #0b1120;
@@ -129,9 +129,9 @@ a {
   cursor: pointer;
 }
 
-/* HERO (Pastel Blue Matching #D3E3FD) */
+/* HERO (Pastel Blue V2 — #CADCFA) */
 .hero-section {
-  background: linear-gradient(180deg, #d3e3fd 0%, #c6dbfc 100%);
+  background: var(--bg-ice);
   color: var(--text-dark);
   padding: 68px 0 60px;
   border-bottom: 1px solid rgba(15, 23, 42, 0.15);

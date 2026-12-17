@@ -46,9 +46,9 @@ const N8N_FLOW_SVG = `
 const CASES = {
   dazone: {
     backTo: "competitions",
-    tag: "FTU DAZONE 2026 · FIRST RUNNER-UP (TEAM THE OUTLIERS)",
+    tag: "FTU DAZONE 2026 · FIRST RUNNER-UP & TEAM LEADER (THE OUTLIERS)",
     title: "DAZONE 2026 — ZALOPAY NPU & HOME CREDIT CAUSAL UPLIFT",
-    github: "https://github.com/nicolebabyrich/dazone-2026-fintech-analytics",
+    github: "https://github.com/oanhnguyen-work/dazone-2026-fintech-analytics",
     rounds: [
       {
         id: "r2",
@@ -217,7 +217,7 @@ const CASES = {
     backTo: "competitions",
     tag: "AIESEC ECOMEDGE: NAVIGATE BEYOND BORDERS · FIRST RUNNER-UP (TEAM UECOML)",
     title: "ECOMEDGE — CROSS-BORDER E-COMMERCE STRATEGY & OPERATIONS",
-    github: "https://github.com/nicolebabyrich/ecomedge-crossborder-ops",
+    github: "https://github.com/oanhnguyen-work/ecomedge-crossborder-ops",
     rounds: [
       {
         id: "r1",
@@ -385,7 +385,7 @@ const CASES = {
     backTo: "projects",
     tag: "ENTERPRISE AUTOMATION · COATS FOOTWEAR VIETNAM (08–11/2026)",
     title: "INVOICEFLOW E2E — SAP ↔ HẢI QUAN N8N ENGINE",
-    github: "https://github.com/nicolebabyrich/invoiceflow-n8n-e2e",
+    github: "https://github.com/oanhnguyen-work/invoiceflow-n8n-e2e",
     rounds: [
       {
         id: "main",
@@ -445,7 +445,7 @@ const CASES = {
     backTo: "competitions",
     tag: "DATATHON 2026: THE GRIDBREAKER · TEAM LEADER (TEAM 3411)",
     title: "DATATHON 2026 — INVENTORY PARADOX & REVENUE FORECASTING",
-    github: "https://github.com/nicolebabyrich/3411_VinUni_DATATHON-2026-ROUND1",
+    github: "https://github.com/oanhnguyen-work/3411_VinUni_DATATHON-2026-ROUND1",
     rounds: [
       {
         id: "r1",
@@ -615,7 +615,7 @@ const CASES = {
     backTo: "projects",
     tag: "AI SOLUTIONS IN BUSINESS · TÂY NGUYÊN FOOD (TEAM 04) · TECH-04 QA/QC & DEPLOYMENT",
     title: "VH0 AI OPERATIONS AUTOMATION — N8N MULTI-AGENT & HITL GOVERNANCE",
-    github: "https://github.com/nicolebabyrich/vh0-ai-ops-n8n-automation",
+    github: "https://github.com/oanhnguyen-work/vh0-ai-ops-n8n-automation",
     rounds: [
       {
         id: "main",
@@ -678,10 +678,10 @@ const CASES = {
 
   anweb: {
     backTo: "projects",
-    tag: "ADVANCED BUSINESS WEBSITE DEVELOPMENT (8.6 A) · GROUP 04",
+    tag: "ADVANCED BUSINESS WEBSITE DEVELOPMENT (8.6 A) · TEAM LEADER (GROUP 04)",
     title: "ẨN: MẬT ÁN LỆ CHI VIÊN — FULL-STACK E-COMMERCE PLATFORM",
     liveUrl: "https://an-boardgame.vercel.app/",
-    github: "https://github.com/nicolebabyrich/advanced-web-dev-an-boardgame",
+    github: "https://github.com/oanhnguyen-work/advanced-web-dev-an-boardgame",
     rounds: [
       {
         id: "main",
